@@ -1,0 +1,45 @@
+{
+  "id": "LG004",
+  "risk_id": "R1",
+  "prediction": 1,
+  "reason": "操作区旁可见上身人员穿红色无袖普通衣物，未见浅色实验服外观。",
+  "seconds": 4.328,
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 58,
+    "total_tokens": 837
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R1",
+      "state": "candidate",
+      "bbox": [
+        0.54,
+        0.18,
+        0.88,
+        0.92
+      ],
+      "object_ids": [],
+      "reason": "操作区旁可见上身人员穿红色无袖普通衣物，未见浅色实验服外观。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "530c835c17a86be90dc306a85b8ca1fe86476455309ec882eb941c7eeac32aaf"
+}

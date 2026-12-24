@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LabGuard 图片与区域标定</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand">LabGuard</span><a href="/report">返回汇报看板</a><span class="stage">C 阶段 · 基础流程</span></header>
+    <h1>图片与区域标定</h1>
+    <p class="intro">上传图片，标出实验操作区和安全通道，再保存为可查询的任务。</p>
+    <p class="notice">本页风险任务尚未接入检测、语义复核和规范检索。保存任务不代表已完成分析，也不代表场景安全。<a href="/static/live-detection.html">进入新图本机目标初筛试验 →</a></p>
+    <section aria-labelledby="upload-heading">
+      <h2 id="upload-heading">1　上传图片</h2>
+      <p>仅上传已获得使用许可的材料。文件保存在本机；去除文件元数据不等于人脸脱敏。</p>
+      <form id="upload-form">
+        <label for="image-file">选择 JPEG 或 PNG 图片</label>
+        <div class="row"><input id="image-file" type="file" accept="image/jpeg,image/png" required><button id="upload-button" type="submit">上传并显示</button></div>
+      </form>
+      <p id="limits" class="muted">正在读取文件限制…</p>
+      <p id="media-info" class="muted"></p>
+    </section>
+    <section aria-labelledby="roi-heading">
+      <h2 id="roi-heading">2　标定或复用区域</h2>
+      <label for="roi-mode">区域使用方式</label>
+      <select id="roi-mode"><option value="temporary">临时任务：只保存本次区域</option><option value="fixed_scene">固定场景：加载并复用区域</option><option value="recalibrate">固定场景：重新标定</option></select>
+      <div id="scene-controls" hidden>
+        <div class="row"><label for="scene-select">固定场景</label><select id="scene-select"><option value="">请选择场景</option></select><button id="refresh-scenes" type="button" class="secondary">刷新场景列表</button><button id="load-scene" type="button">加载场景标定</button></div>
+        <p id="scene-info" class="muted">选择场景后加载其参考图、版本和区域。</p>
+        <figure id="scene-reference-wrap" class="reference" hidden><img id="scene-reference" alt="固定场景的标定参考图"><figcaption>场景参考图。请与本次图片对照；相同比例不代表相同机位。</figcaption></figure>
+        <label id="scene-view-wrap" class="confirmation"><input id="scene-view-confirmed" type="checkbox"> 我已对照参考图，确认本次图片的机位、视角及画面范围未改变</label>
+        <div class="row"><input id="invalidation-reason" type="text" value="机位、视角或画面范围已改变" aria-label="标定失效原因" maxlength="300"><button id="invalidate-scene" type="button" class="secondary" disabled>将场景标定标为失效</button></div>
+      </div>
+      <div id="calibration-editor">
+        <p id="calibration-hint" class="muted">本次区域可只保存为任务，也可将当前图片和两类区域保存为一个固定场景。</p>
+        <div class="row" id="new-scene-fields"><label for="scene-name">新场景名称</label><input id="scene-name" type="text" placeholder="例如：教学实验室一号机位" maxlength="200"><label for="camera-id">机位编号（选填）</label><input id="camera-id" type="text" maxlength="100"></div>
+        <div class="row"><label for="calibrated-by">标定人（记录，不是登录认证）</label><input id="calibrated-by" type="text" value="C" maxlength="100"><button id="create-calibration" type="button" disabled>保存为新固定场景</button><button id="update-calibration" type="button" disabled hidden>保存新的场景标定版本</button></div>
+      </div>
+      <p>先选择区域类型，再在图片上依次点击至少三个顶点，点击“完成区域”闭合。坐标按图片比例保存。</p>
+      <div class="row tools">
+        <label for="roi-type">区域类型</label>
+        <select id="roi-type"><option value="operation_area">实验操作区</option><option value="safety_passage">安全通道</option></select>
+        <button id="undo-point" type="button" class="secondary" disabled>撤销顶点</button>
+        <button id="finish-roi" type="button" disabled>完成区域</button>
+        <button id="clear-roi" type="button" class="secondary" disabled>清除当前类型</button>
+      </div>
+      <div class="canvas-wrap"><canvas id="roi-canvas" aria-label="图片区域绘制画布" hidden></canvas><p id="canvas-placeholder">上传图片后在这里绘制区域</p></div>
+      <p id="roi-info" class="muted">尚未保存区域。不设置区域时，R1、R3、R4会标记缺少区域信息。</p>
+    </section>
+    <section aria-labelledby="task-heading">
+      <h2 id="task-heading">3　保存与查询任务</h2>
+      <p>保存当前图片及已完成的区域。未闭合的顶点不会自动保存。</p>
+      <button id="save-task" type="button" disabled>保存任务（不执行分析）</button>
+      <form id="lookup-form" class="lookup"><label for="task-id">任务编号</label><div class="row"><input id="task-id" type="text" placeholder="保存后自动填入，也可粘贴已有任务编号" required maxlength="100"><button id="lookup-button" type="submit" class="secondary">查询并恢复区域</button></div></form>
+      <div id="task-result" hidden><h3>任务记录</h3><p id="task-summary"></p><pre id="task-json"></pre></div>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <footer>本地教学研究原型 · 暂不支持视频上传 · 最终安全判断由人员完成</footer>
+  </main>
+</body>
+</html>

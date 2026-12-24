@@ -1,0 +1,45 @@
+{
+  "id": "LG001",
+  "risk_id": "R3",
+  "prediction": 1,
+  "reason": "指定通行区域内可见多辆停放车辆及树干，实体障碍侵入路径。",
+  "seconds": 10.391,
+  "usage": {
+    "prompt_tokens": 793,
+    "completion_tokens": 54,
+    "total_tokens": 847
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "candidate",
+      "bbox": [
+        0.05,
+        0.36,
+        0.64,
+        0.98
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内可见多辆停放车辆及树干，实体障碍侵入路径。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "b219244d0de338e07c8e6d0790a4530172517cde825159cbebaf6cecff72ef43"
+}

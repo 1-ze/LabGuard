@@ -1,0 +1,45 @@
+{
+  "id": "LG038",
+  "risk_id": "R2",
+  "prediction": 1,
+  "reason": "右下烟囱上方可见白色烟羽，向林间扩散，疑似排烟或蒸汽，需人工核查。",
+  "seconds": 3.016,
+  "usage": {
+    "prompt_tokens": 637,
+    "completion_tokens": 62,
+    "total_tokens": 699
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "candidate",
+      "bbox": [
+        0.68,
+        0.38,
+        0.93,
+        0.72
+      ],
+      "object_ids": [],
+      "reason": "右下烟囱上方可见白色烟羽，向林间扩散，疑似排烟或蒸汽，需人工核查。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "d20d7eb5e54306cc2e0e517f58d9fef4323acabac2a81bd67c2dddb36ac811a2"
+}

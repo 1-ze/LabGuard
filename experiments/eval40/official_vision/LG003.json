@@ -1,0 +1,45 @@
+{
+  "id": "LG003",
+  "risk_id": "R2",
+  "prediction": 0,
+  "reason": "画面中白色羽流来自地热管道与设施，呈蒸汽/水雾特征，未见燃烧烟雾线索。",
+  "seconds": 3.5,
+  "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 47,
+    "total_tokens": 780
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面中白色羽流来自地热管道与设施，呈蒸汽/水雾特征，未见燃烧烟雾线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "2e22f77722e54b694ca3c2b1822116fab865a59fb0343351ac7223a024030436"
+}

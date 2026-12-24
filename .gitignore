@@ -1,0 +1,43 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Secrets & API keys (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+LabGuard.key
+LabGuard.official.key
+
+# Runtime data, databases & uploads
+*.db
+*.sqlite
+*.sqlite3
+data/uploads/
+data/raw/
+data/private/
+data/processed/
+data/*-object-results/
+data/*-clue-reviews/
+
+# Large model binaries, archives & temp files
+models/**/*.onnx
+*.onnx
+*.pt
+*.pth
+*.zip
+tmp/
+.codex_tmp/
+eval-*/

@@ -1,0 +1,45 @@
+{
+  "id": "LG028",
+  "risk_id": "R2",
+  "prediction": 1,
+  "reason": "烟囱顶部向右上方排出大片橙粉色烟羽，形态蓬松扩散，疑似烟雾线索。",
+  "seconds": 3.407,
+  "usage": {
+    "prompt_tokens": 757,
+    "completion_tokens": 59,
+    "total_tokens": 816
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "candidate",
+      "bbox": [
+        0.33,
+        0.0,
+        1.0,
+        0.68
+      ],
+      "object_ids": [],
+      "reason": "烟囱顶部向右上方排出大片橙粉色烟羽，形态蓬松扩散，疑似烟雾线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "99aa098dfd269ec1030b7f125ea46fed4b2b25c0e9f7e4ab0832233fd91273a6"
+}

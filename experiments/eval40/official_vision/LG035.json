@@ -1,0 +1,45 @@
+{
+  "id": "LG035",
+  "risk_id": "R3",
+  "prediction": 1,
+  "reason": "走廊右侧有推车等实体物品，部分侵入通行区域边缘。",
+  "seconds": 3.469,
+  "usage": {
+    "prompt_tokens": 725,
+    "completion_tokens": 53,
+    "total_tokens": 778
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "candidate",
+      "bbox": [
+        0.67,
+        0.27,
+        0.86,
+        0.45
+      ],
+      "object_ids": [],
+      "reason": "走廊右侧有推车等实体物品，部分侵入通行区域边缘。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "f73a1be9dc9a98270f4af6e999efaf59241baf6bea19e0076df98b0dc3325ab1"
+}

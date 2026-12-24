@@ -1,0 +1,30 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const core=require("../src/labguard/static/ab-review-core.js"),D=require("../src/labguard/static/report-data.js");
+const base=path.resolve(__dirname,".."),data=JSON.parse(fs.readFileSync(path.join(base,"data/reference/ab_20261021/manifest.json"),"utf8"));
+const m=data.materials.find(m=>m.id==="A005");
+const row={id:m.id,reviewer:"B",source_group:m.source_group,image_sha256:m.normalized_sha256,observation:"只看见手持手机",uncertainty:"不知道持续时间",phone:"held"};
+let checks=0;
+function test(name,fn){fn();checks++;console.log("ok "+checks+" "+name);}
+function packet(records=[row]){return {...core.empty(data.batch),records};}
+test("empty draft",()=>assert.equal(core.validate(packet([]),data).records.length,0));
+test("canonical output is stable",()=>{const a=core.validate(packet(),data);assert.deepEqual(core.validate(a,data),a);});
+test("manual draft never becomes model output",()=>{const a=core.validate(packet([{...row,status:"completed",split:"test",confidence:.99,severity:"high"}]),data).records[0];assert.equal(a.status,"draft");assert.equal(a.split,null);assert.equal(a.confidence,undefined);assert.equal(a.severity,undefined);});
+test("held images rejected",()=>assert.throws(()=>core.validate(packet([{...row,id:"A009"}]),data)));
+test("unknown image rejected",()=>assert.throws(()=>core.validate(packet([{...row,id:"A999"}]),data)));
+test("wrong image version rejected",()=>assert.throws(()=>core.validate(packet([{...row,image_sha256:"wrong"}]),data)));
+test("wrong source group rejected",()=>assert.throws(()=>core.validate(packet([{...row,source_group:"new"}]),data)));
+test("unknown reviewer rejected",()=>assert.throws(()=>core.validate(packet([{...row,reviewer:"teacher"}]),data)));
+test("wrong batch rejected",()=>assert.throws(()=>core.validate({...packet(),batch:"old"},data)));
+test("duplicate role and sample rejected",()=>assert.throws(()=>core.validate(packet([row,row]),data)));
+test("invalid attribute rejected",()=>assert.throws(()=>core.validate(packet([{...row,phone:"confirmed_violation"}]),data)));
+test("oversized text rejected",()=>assert.throws(()=>core.validate(packet([{...row,observation:"x".repeat(2001)}]),data)));
+test("control characters rejected",()=>assert.throws(()=>core.validate(packet([{...row,observation:"bad\u0000"}]),data)));
+test("invalid timestamp rejected",()=>assert.throws(()=>core.validate(packet([{...row,updated_at:"tomorrow"}]),data)));
+test("finite timestamp accepted",()=>assert.equal(core.validate(packet([{...row,updated_at:"2026-10-21T12:00:00Z"}]),data).records.length,1));
+test("same record can reimport",()=>assert.equal(core.merge(packet(),packet(),data).records.length,1));
+test("distinct roles kept separate",()=>assert.equal(core.merge(packet(),packet([{...row,reviewer:"C"}]),data).records.length,2));
+test("conflicting record never overwrites",()=>assert.throws(()=>core.merge(packet(),packet([{...row,observation:"different"}]),data)));
+test("legacy A intake remains compatible",()=>{const rows=D.csvRecords(fs.readFileSync(path.join(base,"data/reference/ab_20261021/A_辅助素材_待审核.csv"),"utf8"),"materials");assert.equal(rows.length,15);assert.equal(rows[0]["图片编号"],"A001");assert(rows.every(r=>!r["图片编号"].endsWith(".jpg")));});
+test("legacy B intake excludes missing rule",()=>{const rows=D.csvRecords(fs.readFileSync(path.join(base,"data/reference/ab_20261021/B_核对摘录_待审核.csv"),"utf8"),"rules");assert.equal(rows.length,5);assert(!rows.some(r=>r["条款编号"]==="AB-B006"));});
+console.log(`${checks} checks passed`);

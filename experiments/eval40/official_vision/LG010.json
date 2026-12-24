@@ -1,0 +1,45 @@
+{
+  "id": "LG010",
+  "risk_id": "R3",
+  "prediction": 1,
+  "reason": "通行区域内有倒木横卧并伴随枝干，明显侵入路径。",
+  "seconds": 4.156,
+  "usage": {
+    "prompt_tokens": 745,
+    "completion_tokens": 54,
+    "total_tokens": 799
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "candidate",
+      "bbox": [
+        0.31,
+        0.42,
+        0.72,
+        0.62
+      ],
+      "object_ids": [],
+      "reason": "通行区域内有倒木横卧并伴随枝干，明显侵入路径。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "daf03627f03423c01a4011f7de25180d1c456b9626d0939ce228e818b5258cf4"
+}

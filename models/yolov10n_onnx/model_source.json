@@ -1,0 +1,22 @@
+{
+  "id": "yolov10n-coco-onnx",
+  "repository": "onnx-community/YOLOv10",
+  "revision": "c03e02456387191807059ef0ebe2c56315ddff55",
+  "file": "yolov10n.onnx",
+  "published_sha256": "a77dd863933f184a19e84361c64b788228a7c7dacc2c78939239a96ad3efca3b",
+  "license": "AGPL-3.0",
+  "source": "https://huggingface.co/onnx-community/YOLOv10",
+  "upstream": "https://github.com/THU-MIG/yolov10",
+  "use": "本机课程原型；发布或商用前确认许可兼容，不擅自变更项目许可",
+  "supported_pilot_classes": {
+    "0": "person",
+    "67": "cell phone"
+  },
+  "unsupported": [
+    "lab_coat_worn",
+    "smoke",
+    "obstacle_as_risk",
+    "phone_use_violation",
+    "risk_severity"
+  ]
+}

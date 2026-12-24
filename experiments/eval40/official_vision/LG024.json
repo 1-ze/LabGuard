@@ -1,0 +1,45 @@
+{
+  "id": "LG024",
+  "risk_id": "R4",
+  "prediction": 1,
+  "reason": "画面中一只手正握持手机，手机屏幕亮起并显示社交媒体页面。",
+  "seconds": 5.828,
+  "usage": {
+    "prompt_tokens": 796,
+    "completion_tokens": 55,
+    "total_tokens": 851
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R4",
+      "state": "candidate",
+      "bbox": [
+        0.25,
+        0.13,
+        0.85,
+        0.88
+      ],
+      "object_ids": [],
+      "reason": "画面中一只手正握持手机，手机屏幕亮起并显示社交媒体页面。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "ffeab297ba4dce0598c70f913fcc23b799a0080d3c93395dcddcecf37a931b41"
+}

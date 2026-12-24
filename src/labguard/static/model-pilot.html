@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LabGuard · 本地预训练模型试验</title><link rel="stylesheet" href="ab-review.css"><link rel="stylesheet" href="model-pilot.css"><script src="model-pilot-data.js" defer></script><script src="model-pilot.js" defer></script></head>
+<body><header><a class="brand" href="report.html#progress">LabGuard <span>本地模型试验</span></a><span>2026.10.21 · 真实批处理记录</span></header><main>
+<p class="eyebrow">复用现成能力，先验证小闭环</p><h1>本地小模型已经实际运行</h1><p class="lead">15 张辅助图片与 1 段公开视频的抽帧，来自真实预训练模型推理。<br>这是已保存的批处理结果，不是网页实时识别，也不是我们训练的模型。</p><p><a href="live-detection.html">新功能：上传自己的授权图片，在本机点击执行目标初筛 →</a></p>
+<p class="notice"><strong>只检测人员与手机。</strong>不识别实验服属性、烟雾或通道堵塞，不认定使用手机违规。框旁分数不是违规概率，未检出也不表示安全。</p>
+<div id="model-counts" class="counts"></div>
+<nav aria-label="试验材料"><button id="images-tab" aria-pressed="true">15 张辅助图片</button><button id="video-tab" aria-pressed="false">公开视频抽帧</button><a href="ab-review.html">查看素材审查与人工复核 →</a></nav>
+<section><div class="section-title"><h2 id="sample-heading">辅助图片推理记录</h2><label class="box-switch"><input type="checkbox" id="show-model-boxes" checked> 显示真实检测框</label></div><div class="review-layout"><aside><div id="sample-list" class="material-list"></div></aside><article><h3 id="sample-title"></h3><div id="model-stage"></div><p id="sample-state" role="status"></p><p id="failure-note" class="model-warning"></p><div id="object-list"></div><p id="sample-source" class="credits"></p></article></div></section>
+<section id="video-details" hidden><h2>视频流程做到哪一步</h2><video id="source-video" controls muted preload="metadata" aria-label="公开CC0实验室短视频"></video><p id="video-summary"></p><p class="muted">来源：Experienciausuario，CC0，非山东大学实拍。默认静音，本轮不处理音频、身份或行为用途。所有抽帧属于同一视频来源组，不是多个独立事件。没有跟踪、持续违规判定或视频上传入口。</p></section>
+<section class="method"><h2>本轮能说明什么</h2><p>已验证本机推理、图片坐标还原、视频解码和抽帧的基础流程。A003 中出现疑似显微镜误报手机、A005 手机疑似漏检、A013 远处人员疑似漏检；这些初审意见不是正式真值，需 A/B/C 独立复核。不能据此计算准确率。</p><h2>下一步如何调整</h2><ol><li>先回收人工意见与错误案例，确定哪些能力值得继续。</li><li>补少量来源清楚的公开短视频及安全对照，按完整视频分组，避免抽帧泄漏。</li><li>再选择 1—2 项可评价的安全线索做主线，其余保留为扩展，不要求同时训练四个检测器。</li><li>若需要看图模型或付费 API，先明确数据范围、预算上限和效果对比，再单独确认接入。</li></ol></section>
+<details><summary>模型来源和复现信息</summary><p id="model-meta"></p><p><a href="https://huggingface.co/onnx-community/YOLOv10" target="_blank" rel="noopener noreferrer">ONNX模型来源</a> · <a href="https://github.com/THU-MIG/yolov10" target="_blank" rel="noopener noreferrer">上游项目</a></p><p class="muted">来源标注 AGPL-3.0。当前仅本机课程原型；发布、分发或商用前需确认许可兼容，不据此擅自更改项目代码许可。</p></details>
+<footer>预训练模型输出与人工初审分开记录。原工作台仍保存待执行风险任务，本页没有伪造风险事件。</footer>
+</main></body></html>

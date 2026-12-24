@@ -1,0 +1,45 @@
+{
+  "id": "LG031",
+  "risk_id": "R1",
+  "prediction": 1,
+  "reason": "操作区可见一名上身人员，穿深色普通外套，未见浅色实验服外观。",
+  "seconds": 3.672,
+  "usage": {
+    "prompt_tokens": 731,
+    "completion_tokens": 58,
+    "total_tokens": 789
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R1",
+      "state": "candidate",
+      "bbox": [
+        0.37,
+        0.05,
+        0.61,
+        0.48
+      ],
+      "object_ids": [],
+      "reason": "操作区可见一名上身人员，穿深色普通外套，未见浅色实验服外观。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "3f051b7550a29a1af91db02beccc62f7109969d5297d72761a22d7272a8d2811"
+}

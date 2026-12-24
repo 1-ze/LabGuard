@@ -1,0 +1,45 @@
+{
+  "id": "LG026",
+  "risk_id": "R2",
+  "prediction": 0,
+  "reason": "画面中白色雾状物为峡谷水汽/蒸汽，未见燃烧烟雾线索",
+  "seconds": 4.406,
+  "usage": {
+    "prompt_tokens": 853,
+    "completion_tokens": 41,
+    "total_tokens": 894
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面中白色雾状物为峡谷水汽/蒸汽，未见燃烧烟雾线索",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "520e1459197b7b94f3b817c64b08e352efe44ad01f9a98ece97b259bf90e4a0a"
+}

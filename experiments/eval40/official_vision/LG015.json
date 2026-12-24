@@ -1,0 +1,45 @@
+{
+  "id": "LG015",
+  "risk_id": "R4",
+  "prediction": 1,
+  "reason": "画面中一只手正持握手机，手机屏幕朝向持握者。",
+  "seconds": 3.516,
+  "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 53,
+    "total_tokens": 897
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R4",
+      "state": "candidate",
+      "bbox": [
+        0.29,
+        0.32,
+        0.48,
+        0.65
+      ],
+      "object_ids": [],
+      "reason": "画面中一只手正持握手机，手机屏幕朝向持握者。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "0b00eaca075b3e30b2ad84f0c51b63152f847c0ee59fb8de8a5bcc7a852b336b"
+}

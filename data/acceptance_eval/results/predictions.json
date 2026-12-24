@@ -1,0 +1,2054 @@
+{
+  "model": {
+    "model": "YOLOv10n COCO ONNX",
+    "model_sha256": "a77dd863933f184a19e84361c64b788228a7c7dacc2c78939239a96ad3efca3b",
+    "provider": "CPUExecutionProvider",
+    "onnxruntime_version": "1.23.2",
+    "score_threshold": 0.25,
+    "training_performed": false,
+    "image_data_sent_externally": false,
+    "license": "AGPL-3.0"
+  },
+  "rule_version": "local-visual-rules/1.0",
+  "rules": {
+    "sampling": {
+      "default_hz": 1.0,
+      "window_samples": 5,
+      "max_missing_samples": 1,
+      "missing_frame_handling": "间隔超出两个采样周期或相邻候选位置不再关联时拆分；缺帧不生成证据。"
+    },
+    "R1": {
+      "minimum_seconds": 2.0,
+      "minimum_observations": 3,
+      "torso_min_pixels": 24,
+      "torso_light_low": 0.22,
+      "torso_light_high": 0.52,
+      "light_min_value": 135,
+      "light_max_saturation": 78,
+      "deep_shadow_max_fraction": 0.5,
+      "classifier": "浅色实验服外观候选；保守地保留遮挡、逆光、深色实验服与普通白衣的歧义。"
+    },
+    "R2": {
+      "minimum_seconds": 2.0,
+      "minimum_observations": 3,
+      "min_area_fraction": 0.007,
+      "max_area_fraction": 0.68,
+      "min_shape_fill": 0.26,
+      "max_saturation": 78,
+      "min_soft_variation": 0.012,
+      "min_visual_score": 0.001,
+      "edge_area_fraction": 0.08,
+      "close_kernel_size": 9,
+      "classifier": "扩散边缘及低彩度羽流候选。反光、蒸汽、雾、云层仍需人工排查。"
+    },
+    "R3": {
+      "minimum_seconds": 3.0,
+      "minimum_observations": 4,
+      "minimum_overlap": 0.3,
+      "stationary_motion_fraction": 0.35,
+      "classifier": "选定 COCO 障碍物类别与通道多边形的框内重叠，筛除移动目标。仅人员通过属于对照。"
+    },
+    "R4": {
+      "minimum_seconds": 2.0,
+      "minimum_observations": 3,
+      "minimum_phone_motion": 0.012,
+      "classifier": "手机中心与操作区人员上半身位置关联。静置、手间遮挡与科研用途需人工区分。"
+    }
+  },
+  "rule_sha256": "809b1a5d147fba5e190a4ee0cfb54d63e4c43a2ff10a5d69d238067e8da36280",
+  "reference_sha256": "7cd76c8f42e6bfb506574c1fe16b7e8f48ea527f48557d66d40dc99ab2b5e3cb",
+  "cases": [
+    {
+      "id": "EV01",
+      "source_group": "V003-MICROSCOPY",
+      "sha256": "f6e87cda6756b1368184cbae6a98413c6a740c5b2a875fc075eb460cef51c199",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.000543,
+                0.12499,
+                0.514468,
+                0.991205
+              ],
+              "score": 0.927273,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.364241,
+                0.144065,
+                0.899369,
+                0.989114
+              ],
+              "score": 0.887234,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.000543,
+                0.12499,
+                0.514468,
+                0.991205
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.073,
+                "torso_bbox": [
+                  0.09304950000000001,
+                  0.3502059,
+                  0.42196150000000004,
+                  0.6966919
+                ]
+              }
+            },
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.364241,
+                0.144065,
+                0.899369,
+                0.989114
+              ],
+              "object_ids": [
+                "obj-002"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.205,
+                "torso_bbox": [
+                  0.46056403999999995,
+                  0.36377774,
+                  0.80304596,
+                  0.70179734
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0002",
+          "frame_index": 30,
+          "time_seconds": 1.001,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.000705,
+                0.126121,
+                0.530149,
+                0.990682
+              ],
+              "score": 0.932968,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.377477,
+                0.141928,
+                0.921067,
+                0.983667
+              ],
+              "score": 0.814925,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.000705,
+                0.126121,
+                0.530149,
+                0.990682
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.082,
+                "torso_bbox": [
+                  0.09600492,
+                  0.35090686,
+                  0.43484908,
+                  0.69673126
+                ]
+              }
+            },
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.377477,
+                0.141928,
+                0.921067,
+                0.983667
+              ],
+              "object_ids": [
+                "obj-002"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.204,
+                "torso_bbox": [
+                  0.4753232,
+                  0.36078014,
+                  0.8232208,
+                  0.69747574
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0003",
+          "frame_index": 60,
+          "time_seconds": 2.002,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.000439,
+                0.123192,
+                0.529222,
+                0.990525
+              ],
+              "score": 0.924818,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.378765,
+                0.136724,
+                0.907095,
+                0.962303
+              ],
+              "score": 0.838744,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.000439,
+                0.123192,
+                0.529222,
+                0.990525
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.087,
+                "torso_bbox": [
+                  0.09561993999999999,
+                  0.34869858,
+                  0.43404106,
+                  0.69563178
+                ]
+              }
+            },
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.378765,
+                0.136724,
+                0.907095,
+                0.962303
+              ],
+              "object_ids": [
+                "obj-002"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.192,
+                "torso_bbox": [
+                  0.4738644,
+                  0.35137454,
+                  0.8119956,
+                  0.68160614
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0004",
+          "frame_index": 90,
+          "time_seconds": 3.003,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.000454,
+                0.129323,
+                0.513824,
+                0.989953
+              ],
+              "score": 0.931653,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.36058,
+                0.148033,
+                0.902036,
+                0.976872
+              ],
+              "score": 0.871202,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.000454,
+                0.129323,
+                0.513824,
+                0.989953
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.075,
+                "torso_bbox": [
+                  0.09286059999999999,
+                  0.35308680000000003,
+                  0.42141739999999994,
+                  0.6973388
+                ]
+              }
+            },
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.36058,
+                0.148033,
+                0.902036,
+                0.976872
+              ],
+              "object_ids": [
+                "obj-002"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.181,
+                "torso_bbox": [
+                  0.45804208,
+                  0.36353114,
+                  0.8045739199999999,
+                  0.69506674
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0005",
+          "frame_index": 120,
+          "time_seconds": 4.004,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.001738,
+                0.135659,
+                0.529775,
+                0.968627
+              ],
+              "score": 0.833072,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.415271,
+                0.158027,
+                0.829016,
+                0.928072
+              ],
+              "score": 0.720614,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.001738,
+                0.135659,
+                0.529775,
+                0.968627
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.061,
+                "torso_bbox": [
+                  0.09678466,
+                  0.35223068,
+                  0.43472834,
+                  0.68541788
+                ]
+              }
+            },
+            {
+              "risk_id": "R1",
+              "state": "candidate",
+              "bbox": [
+                0.415271,
+                0.158027,
+                0.829016,
+                0.928072
+              ],
+              "object_ids": [
+                "obj-002"
+              ],
+              "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+              "metrics": {
+                "apparel": "possible_no_coat",
+                "light_fraction": 0.101,
+                "torso_bbox": [
+                  0.4897451,
+                  0.3582387,
+                  0.7545419,
+                  0.6662567
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R1",
+          "observation_state": "candidate",
+          "decision": "suspected",
+          "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+          "evidence_ids": [
+            "F0001",
+            "F0002",
+            "F0003",
+            "F0004",
+            "F0005"
+          ],
+          "representative_frame_id": "F0003",
+          "bbox": [
+            0.000439,
+            0.123192,
+            0.529222,
+            0.990525
+          ],
+          "start_frame": 0,
+          "end_frame": 120,
+          "start_seconds": 0.0,
+          "end_seconds": 4.004,
+          "observed_seconds": 4.004,
+          "rule_window_start_seconds": 0.0,
+          "rule_window_end_seconds": 4.004,
+          "observation_count": 5,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        },
+        {
+          "event_id": "E002",
+          "risk_id": "R1",
+          "observation_state": "candidate",
+          "decision": "suspected",
+          "reason": "操作区人员上身未见足够浅色实验服外观，需核对着装及深色工服规则。",
+          "evidence_ids": [
+            "F0001",
+            "F0002",
+            "F0003",
+            "F0004",
+            "F0005"
+          ],
+          "representative_frame_id": "F0003",
+          "bbox": [
+            0.378765,
+            0.136724,
+            0.907095,
+            0.962303
+          ],
+          "start_frame": 0,
+          "end_frame": 120,
+          "start_seconds": 0.0,
+          "end_seconds": 4.004,
+          "observed_seconds": 4.004,
+          "rule_window_start_seconds": 0.0,
+          "rule_window_end_seconds": 4.004,
+          "observation_count": 5,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        }
+      ]
+    },
+    {
+      "id": "EV02",
+      "source_group": "PHOTO-KIZAIBEK",
+      "sha256": "4d7e1257ef7db2867b375794d6e3c50970efd2f622d8ba322a0478ca74152565",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.704145,
+                0.257209,
+                0.884506,
+                0.894232
+              ],
+              "score": 0.941741,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "clear",
+              "bbox": [
+                0.704145,
+                0.257209,
+                0.884506,
+                0.894232
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "上身具有连续浅色着装外观，符合浅色实验服线索，款式仍需目视核对。",
+              "metrics": {
+                "apparel": "light_coat_like",
+                "light_fraction": 0.705,
+                "torso_bbox": [
+                  0.73660998,
+                  0.42283498,
+                  0.85204102,
+                  0.67764418
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": []
+    },
+    {
+      "id": "EV03",
+      "source_group": "PHOTO-AXVENTURA",
+      "sha256": "97562fde2328360317a383a3dfa05c123d9ab1633272c41d9586433b2ad674b1",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.122676,
+                0.239067,
+                0.478367,
+                0.990514
+              ],
+              "score": 0.903889,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R1",
+              "state": "uncertain",
+              "bbox": [
+                0.122676,
+                0.239067,
+                0.478367,
+                0.990514
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "上身可见浅色与深色区域，普通衣物、敞开实验服与遮挡难以区分。",
+              "metrics": {
+                "apparel": "indeterminate",
+                "light_fraction": 0.298,
+                "torso_bbox": [
+                  0.18670038,
+                  0.43444322,
+                  0.41434262,
+                  0.73502202
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R1",
+          "observation_state": "uncertain",
+          "decision": "human_review",
+          "reason": "上身可见浅色与深色区域，普通衣物、敞开实验服与遮挡难以区分。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.122676,
+            0.239067,
+            0.478367,
+            0.990514
+          ],
+          "start_frame": null,
+          "end_frame": null,
+          "start_seconds": null,
+          "end_seconds": null,
+          "observed_seconds": null,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "source_group": "PHOTO-SINTAGMA",
+      "sha256": "c0f7f35ebfa8da390fcd4a8e1440470ebaf519b9293d31d72c98091a3bc56b2a",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [],
+          "observations": [
+            {
+              "risk_id": "R2",
+              "state": "candidate",
+              "bbox": [
+                0.2578947368421053,
+                0.23508771929824562,
+                0.3973684210526316,
+                0.37543859649122807
+              ],
+              "object_ids": [],
+              "reason": "检测到低彩度、轮廓扩散的羽流外观，需检查蒸汽、反光、云雾及背景纹理。",
+              "metrics": {
+                "region_fraction": 0.0089,
+                "shape_fill": 0.457,
+                "visual_score": 0.00146,
+                "frame_edges": 0
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R2",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "检测到低彩度、轮廓扩散的羽流外观，需检查蒸汽、反光、云雾及背景纹理。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.2578947368421053,
+            0.23508771929824562,
+            0.3973684210526316,
+            0.37543859649122807
+          ],
+          "start_frame": null,
+          "end_frame": null,
+          "start_seconds": null,
+          "end_seconds": null,
+          "observed_seconds": null,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        }
+      ]
+    },
+    {
+      "id": "EV05",
+      "source_group": "PHOTO-COMPOST",
+      "sha256": "69e6bb86903db6752e550c3f833209a2fd6c06bb04d65634290eaf33b473fc62",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [],
+          "observations": [
+            {
+              "risk_id": "R2",
+              "state": "candidate",
+              "bbox": [
+                0.6526315789473685,
+                0.36704119850187267,
+                0.8342105263157895,
+                0.5655430711610487
+              ],
+              "object_ids": [],
+              "reason": "检测到低彩度、轮廓扩散的羽流外观，需检查蒸汽、反光、云雾及背景纹理。",
+              "metrics": {
+                "region_fraction": 0.0179,
+                "shape_fill": 0.498,
+                "visual_score": 0.00527,
+                "frame_edges": 0
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R2",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "检测到低彩度、轮廓扩散的羽流外观，需检查蒸汽、反光、云雾及背景纹理。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.6526315789473685,
+            0.36704119850187267,
+            0.8342105263157895,
+            0.5655430711610487
+          ],
+          "start_frame": null,
+          "end_frame": null,
+          "start_seconds": null,
+          "end_seconds": null,
+          "observed_seconds": null,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        }
+      ]
+    },
+    {
+      "id": "EV06",
+      "source_group": "PHOTO-BEARFIRE",
+      "sha256": "7a30fbff1dec76837390e349c7e9be84177c4682f5c71500c73685b85c016184",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [],
+          "observations": []
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": []
+    },
+    {
+      "id": "EV07",
+      "source_group": "PHOTO-HELSINKI-JIP",
+      "sha256": "9f2f97dc78d34eb9015f453d25cf0b5f3b0c712ddca93cc04a0b4d8d22a18818",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.623879,
+                0.465638,
+                0.770463,
+                0.989404
+              ],
+              "score": 0.922766,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R3",
+              "state": "clear",
+              "bbox": [
+                0.623879,
+                0.465638,
+                0.770463,
+                0.989404
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "通道重叠目标为人员，人员通过不作为物品遮挡。",
+              "metrics": {
+                "object_overlap": 0.785,
+                "object_label": "person"
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": []
+    },
+    {
+      "id": "EV08",
+      "source_group": "PHOTO-WRACKACE",
+      "sha256": "d3a445e9fb94d6c9a7079a3833135a5722eda30d9e07df533681617e1ca3bab9",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.05868,
+                0.503113,
+                0.147789,
+                0.801217
+              ],
+              "score": 0.904449,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.335462,
+                0.488417,
+                0.359281,
+                0.611893
+              ],
+              "score": 0.381737,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-003",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.307734,
+                0.489264,
+                0.336721,
+                0.615953
+              ],
+              "score": 0.365452,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-004",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.308359,
+                0.489995,
+                0.337396,
+                0.618972
+              ],
+              "score": 0.330281,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-005",
+              "label": "bench",
+              "coco_class_id": 13,
+              "bbox": [
+                0.000163,
+                0.598249,
+                0.047034,
+                0.753551
+              ],
+              "score": 0.270025,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R3",
+              "state": "clear",
+              "bbox": [
+                0.335462,
+                0.488417,
+                0.359281,
+                0.611893
+              ],
+              "object_ids": [
+                "obj-002"
+              ],
+              "reason": "通道重叠目标为人员，人员通过不作为物品遮挡。",
+              "metrics": {
+                "object_overlap": 0.752,
+                "object_label": "person"
+              }
+            },
+            {
+              "risk_id": "R3",
+              "state": "clear",
+              "bbox": [
+                0.307734,
+                0.489264,
+                0.336721,
+                0.615953
+              ],
+              "object_ids": [
+                "obj-003"
+              ],
+              "reason": "通道重叠目标为人员，人员通过不作为物品遮挡。",
+              "metrics": {
+                "object_overlap": 0.69,
+                "object_label": "person"
+              }
+            },
+            {
+              "risk_id": "R3",
+              "state": "clear",
+              "bbox": [
+                0.308359,
+                0.489995,
+                0.337396,
+                0.618972
+              ],
+              "object_ids": [
+                "obj-004"
+              ],
+              "reason": "通道重叠目标为人员，人员通过不作为物品遮挡。",
+              "metrics": {
+                "object_overlap": 0.705,
+                "object_label": "person"
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": []
+    },
+    {
+      "id": "EV09",
+      "source_group": "PHOTO-LMB-CMGLEE",
+      "sha256": "baf64453fcd6e5d3d1c8bbf9a745c13078523b894f56168721042ed7a60dfcc9",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.002446,
+                0.523722,
+                0.271453,
+                0.997688
+              ],
+              "score": 0.940995,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.477177,
+                0.636745,
+                0.673444,
+                0.827679
+              ],
+              "score": 0.824518,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": []
+        }
+      ],
+      "omitted_missing_roi": true,
+      "events": []
+    },
+    {
+      "id": "EV10",
+      "source_group": "PHOTO-HARDWICK",
+      "sha256": "6033e280c75313d38792e1e5846d3c2e9caf782a9f9a6b5a8273b47727ca4a92",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.069819,
+                0.049496,
+                0.499541,
+                0.988096
+              ],
+              "score": 0.959483,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": []
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": []
+    },
+    {
+      "id": "EV11",
+      "source_group": "PHOTO-JESHOOTS",
+      "sha256": "9706d4d14d3c44e1b9f2cd0bcc6b1ffbcb17a3c693930cd86334b4b3ea86bdaa",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.022506,
+                0.469183,
+                0.206239,
+                0.847858
+              ],
+              "score": 0.422923,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "clear",
+              "bbox": [
+                0.022506,
+                0.469183,
+                0.206239,
+                0.847858
+              ],
+              "object_ids": [
+                "obj-001"
+              ],
+              "reason": "操作区检测到手机，未观察到与操作区人员的上半身关联。",
+              "metrics": {
+                "relation": "unassociated_phone",
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": []
+    },
+    {
+      "id": "EV12",
+      "source_group": "PHOTO-SMARTPHONE-USE",
+      "sha256": "d9ff40d8239296b866d28f3e06392395a660df7d85041c2a8b7bdbd27309b873",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.301211,
+                0.185084,
+                0.759459,
+                0.889706
+              ],
+              "score": 0.952732,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.342362,
+                0.435802,
+                0.998076,
+                0.988431
+              ],
+              "score": 0.791183,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-003",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.495161,
+                0.433855,
+                0.998488,
+                0.988505
+              ],
+              "score": 0.277369,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.301211,
+                0.185084,
+                0.759459,
+                0.889706
+              ],
+              "object_ids": [
+                "obj-001",
+                "obj-002"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.342362,
+                  0.435802,
+                  0.998076,
+                  0.988431
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R4",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.301211,
+            0.185084,
+            0.759459,
+            0.889706
+          ],
+          "start_frame": null,
+          "end_frame": null,
+          "start_seconds": null,
+          "end_seconds": null,
+          "observed_seconds": null,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": "near_person",
+          "center_displacement": null
+        }
+      ]
+    },
+    {
+      "id": "EV13",
+      "source_group": "V003-MICROSCOPY",
+      "sha256": "d654866294940a75a471fa93bd5866b66fc6db9244cc37a7ec1db9292575e686",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.325664,
+                0.004948,
+                1.0,
+                0.792607
+              ],
+              "score": 0.892466,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.527801,
+                0.379759,
+                0.671282,
+                0.560454
+              ],
+              "score": 0.308181,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.527801,
+                0.379759,
+                0.671282,
+                0.560454
+              ],
+              "object_ids": [
+                "obj-002",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.325664,
+                  0.004948,
+                  1.0,
+                  0.792607
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0002",
+          "frame_index": 30,
+          "time_seconds": 1.001,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.339597,
+                0.003113,
+                0.949974,
+                0.793346
+              ],
+              "score": 0.941193,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.368581,
+                0.359173,
+                0.497379,
+                0.680435
+              ],
+              "score": 0.342896,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.368581,
+                0.359173,
+                0.497379,
+                0.680435
+              ],
+              "object_ids": [
+                "obj-002",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.339597,
+                  0.003113,
+                  0.949974,
+                  0.793346
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0003",
+          "frame_index": 60,
+          "time_seconds": 2.002,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.366958,
+                0.004087,
+                0.997552,
+                0.965565
+              ],
+              "score": 0.921556,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.384569,
+                0.558704,
+                0.519361,
+                0.851304
+              ],
+              "score": 0.585319,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-003",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.493422,
+                0.601584,
+                0.601364,
+                0.758218
+              ],
+              "score": 0.524637,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.384569,
+                0.558704,
+                0.519361,
+                0.851304
+              ],
+              "object_ids": [
+                "obj-002",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.366958,
+                  0.004087,
+                  0.997552,
+                  0.965565
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            },
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.493422,
+                0.601584,
+                0.601364,
+                0.758218
+              ],
+              "object_ids": [
+                "obj-003",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.366958,
+                  0.004087,
+                  0.997552,
+                  0.965565
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0004",
+          "frame_index": 90,
+          "time_seconds": 3.003,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.424091,
+                0.006558,
+                0.998517,
+                0.867988
+              ],
+              "score": 0.809118,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": []
+        },
+        {
+          "frame_id": "F0005",
+          "frame_index": 120,
+          "time_seconds": 4.004,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.573218,
+                0.003766,
+                0.99935,
+                0.774922
+              ],
+              "score": 0.916247,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.444242,
+                0.40624,
+                0.57367,
+                0.681766
+              ],
+              "score": 0.251395,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.444242,
+                0.40624,
+                0.57367,
+                0.681766
+              ],
+              "object_ids": [
+                "obj-002",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.573218,
+                  0.003766,
+                  0.99935,
+                  0.774922
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0006",
+          "frame_index": 150,
+          "time_seconds": 5.005,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.552315,
+                0.005336,
+                0.998214,
+                0.802299
+              ],
+              "score": 0.887698,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.58119,
+                0.449605,
+                0.672092,
+                0.661589
+              ],
+              "score": 0.419677,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-003",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.472521,
+                0.411998,
+                0.579896,
+                0.685898
+              ],
+              "score": 0.396672,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.58119,
+                0.449605,
+                0.672092,
+                0.661589
+              ],
+              "object_ids": [
+                "obj-002",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.552315,
+                  0.005336,
+                  0.998214,
+                  0.802299
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            },
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.472521,
+                0.411998,
+                0.579896,
+                0.685898
+              ],
+              "object_ids": [
+                "obj-003",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.552315,
+                  0.005336,
+                  0.998214,
+                  0.802299
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0007",
+          "frame_index": 180,
+          "time_seconds": 6.006,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.061444,
+                0.002987,
+                0.997805,
+                0.883797
+              ],
+              "score": 0.712413,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            },
+            {
+              "object_id": "obj-002",
+              "label": "phone",
+              "coco_class_id": 67,
+              "bbox": [
+                0.618583,
+                0.413285,
+                0.767707,
+                0.617113
+              ],
+              "score": 0.253065,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": [
+            {
+              "risk_id": "R4",
+              "state": "candidate",
+              "bbox": [
+                0.618583,
+                0.413285,
+                0.767707,
+                0.617113
+              ],
+              "object_ids": [
+                "obj-002",
+                "obj-001"
+              ],
+              "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。",
+              "metrics": {
+                "relation": "near_person",
+                "person_bbox": [
+                  0.061444,
+                  0.002987,
+                  0.997805,
+                  0.883797
+                ],
+                "rule_applicability": "requires_human_review"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "F0008",
+          "frame_index": 210,
+          "time_seconds": 7.007,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.499899,
+                0.004632,
+                0.997572,
+                0.76885
+              ],
+              "score": 0.300912,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": []
+        },
+        {
+          "frame_id": "F0009",
+          "frame_index": 240,
+          "time_seconds": 8.008,
+          "detections": [
+            {
+              "object_id": "obj-001",
+              "label": "person",
+              "coco_class_id": 0,
+              "bbox": [
+                0.260601,
+                0.004993,
+                0.996793,
+                0.840674
+              ],
+              "score": 0.321382,
+              "score_meaning": "预训练目标检测分数，不是违规概率或实验室识别准确率"
+            }
+          ],
+          "observations": []
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R4",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。 时序证据不足，需查看相邻时间点。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.527801,
+            0.379759,
+            0.671282,
+            0.560454
+          ],
+          "start_frame": 0,
+          "end_frame": 0,
+          "start_seconds": 0.0,
+          "end_seconds": 0.0,
+          "observed_seconds": 0.0,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": "near_person",
+          "center_displacement": null
+        },
+        {
+          "event_id": "E002",
+          "risk_id": "R4",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。 时序证据不足，需查看相邻时间点。",
+          "evidence_ids": [
+            "F0002",
+            "F0003"
+          ],
+          "representative_frame_id": "F0003",
+          "bbox": [
+            0.384569,
+            0.558704,
+            0.519361,
+            0.851304
+          ],
+          "start_frame": 30,
+          "end_frame": 60,
+          "start_seconds": 1.001,
+          "end_seconds": 2.002,
+          "observed_seconds": 1.001,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 2,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": "near_person",
+          "center_displacement": null
+        },
+        {
+          "event_id": "E003",
+          "risk_id": "R4",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。 时序证据不足，需查看相邻时间点。",
+          "evidence_ids": [
+            "F0003"
+          ],
+          "representative_frame_id": "F0003",
+          "bbox": [
+            0.493422,
+            0.601584,
+            0.601364,
+            0.758218
+          ],
+          "start_frame": 60,
+          "end_frame": 60,
+          "start_seconds": 2.002,
+          "end_seconds": 2.002,
+          "observed_seconds": 0.0,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": "near_person",
+          "center_displacement": null
+        },
+        {
+          "event_id": "E004",
+          "risk_id": "R4",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。 时序证据不足，需查看相邻时间点。",
+          "evidence_ids": [
+            "F0005",
+            "F0006"
+          ],
+          "representative_frame_id": "F0006",
+          "bbox": [
+            0.472521,
+            0.411998,
+            0.579896,
+            0.685898
+          ],
+          "start_frame": 120,
+          "end_frame": 150,
+          "start_seconds": 4.004,
+          "end_seconds": 5.005,
+          "observed_seconds": 1.001,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 2,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": "near_person",
+          "center_displacement": null
+        },
+        {
+          "event_id": "E005",
+          "risk_id": "R4",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "手机邻近操作区人员的上半身，需核对是否持用及其用途。 时序证据不足，需查看相邻时间点。",
+          "evidence_ids": [
+            "F0006",
+            "F0007"
+          ],
+          "representative_frame_id": "F0007",
+          "bbox": [
+            0.618583,
+            0.413285,
+            0.767707,
+            0.617113
+          ],
+          "start_frame": 150,
+          "end_frame": 180,
+          "start_seconds": 5.005,
+          "end_seconds": 6.006,
+          "observed_seconds": 1.001,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 2,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": "near_person",
+          "center_displacement": null
+        }
+      ]
+    },
+    {
+      "id": "EV14",
+      "source_group": "PHOTO-PLORPY2",
+      "sha256": "50e7e729f83e2e5f2d8fa21be6bab7d79bc9adbd8274b7b8879acd516a2435a8",
+      "frames": [
+        {
+          "frame_id": "F0001",
+          "frame_index": 0,
+          "time_seconds": null,
+          "detections": [],
+          "observations": [
+            {
+              "risk_id": "R2",
+              "state": "candidate",
+              "bbox": [
+                0.2702702702702703,
+                0.3105263157894737,
+                0.75,
+                0.65
+              ],
+              "object_ids": [],
+              "reason": "检测到低彩度、轮廓扩散的羽流外观，需检查蒸汽、反光、云雾及背景纹理。",
+              "metrics": {
+                "region_fraction": 0.0633,
+                "shape_fill": 0.389,
+                "visual_score": 0.01,
+                "frame_edges": 0
+              }
+            },
+            {
+              "risk_id": "R2",
+              "state": "uncertain",
+              "bbox": [
+                0.40878378378378377,
+                0.6657894736842105,
+                1.0,
+                1.0
+              ],
+              "object_ids": [],
+              "reason": "画面边缘存在模糊的低彩度区域，范围或轮廓不足，需核查背景与反光。",
+              "metrics": {
+                "region_fraction": 0.0562,
+                "shape_fill": 0.284,
+                "visual_score": 0.01144,
+                "frame_edges": 2
+              }
+            }
+          ]
+        }
+      ],
+      "omitted_missing_roi": false,
+      "events": [
+        {
+          "event_id": "E001",
+          "risk_id": "R2",
+          "observation_state": "candidate",
+          "decision": "human_review",
+          "reason": "检测到低彩度、轮廓扩散的羽流外观，需检查蒸汽、反光、云雾及背景纹理。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.2702702702702703,
+            0.3105263157894737,
+            0.75,
+            0.65
+          ],
+          "start_frame": null,
+          "end_frame": null,
+          "start_seconds": null,
+          "end_seconds": null,
+          "observed_seconds": null,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        },
+        {
+          "event_id": "E002",
+          "risk_id": "R2",
+          "observation_state": "uncertain",
+          "decision": "human_review",
+          "reason": "画面边缘存在模糊的低彩度区域，范围或轮廓不足，需核查背景与反光。",
+          "evidence_ids": [
+            "F0001"
+          ],
+          "representative_frame_id": "F0001",
+          "bbox": [
+            0.40878378378378377,
+            0.6657894736842105,
+            1.0,
+            1.0
+          ],
+          "start_frame": null,
+          "end_frame": null,
+          "start_seconds": null,
+          "end_seconds": null,
+          "observed_seconds": null,
+          "rule_window_start_seconds": null,
+          "rule_window_end_seconds": null,
+          "observation_count": 1,
+          "needs_human_review": true,
+          "rule_refs": [],
+          "rule_version": "local-visual-rules/1.0",
+          "rule_applicability": "requires_human_review",
+          "relation": null,
+          "center_displacement": null
+        }
+      ]
+    }
+  ]
+}

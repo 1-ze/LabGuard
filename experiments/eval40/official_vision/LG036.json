@@ -1,0 +1,45 @@
+{
+  "id": "LG036",
+  "risk_id": "R3",
+  "prediction": 1,
+  "reason": "指定通行区域内有橙色围挡和施工护栏侵入路径，形成实体障碍。",
+  "seconds": 3.469,
+  "usage": {
+    "prompt_tokens": 747,
+    "completion_tokens": 55,
+    "total_tokens": 802
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "candidate",
+      "bbox": [
+        0.42,
+        0.66,
+        0.99,
+        0.99
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内有橙色围挡和施工护栏侵入路径，形成实体障碍。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "950ebe40300d582465b354303ed20c42d7d03a94b4452dd530f60b360658805d"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "LG006",
+  "risk_id": "R1",
+  "prediction": 0,
+  "reason": "操作区可见一人，身穿白色实验服，未见普通衣物上身线索。",
+  "seconds": 3.75,
+  "usage": {
+    "prompt_tokens": 731,
+    "completion_tokens": 39,
+    "total_tokens": 770
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R1",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "操作区可见一人，身穿白色实验服，未见普通衣物上身线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "59fce13ca04261b8bbef745a0c47280a311c09c8ebd41cbe62c5fb0f38c785c7"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "LG012",
+  "risk_id": "R3",
+  "prediction": 0,
+  "reason": "指定通行区域内为走廊地面，未见堆放物、车辆、围挡或倒木等实体障碍侵入路径。",
+  "seconds": 6.031,
+  "usage": {
+    "prompt_tokens": 821,
+    "completion_tokens": 47,
+    "total_tokens": 868
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "clear",
+      "bbox": [
+        0.1,
+        0.42,
+        0.94,
+        0.99
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内为走廊地面，未见堆放物、车辆、围挡或倒木等实体障碍侵入路径。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "6a0a67e3c0f5c24e6056d7d349f16b45aa9a79735af06e2333d4172e95555203"
+}

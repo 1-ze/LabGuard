@@ -1,0 +1,484 @@
+{
+  "reference_sha256": "7cd76c8f42e6bfb506574c1fe16b7e8f48ea527f48557d66d40dc99ab2b5e3cb",
+  "predictions_sha256": "9b3973b46a498833b6306d254c07af09fc47cc966181930f26abc30fc17ac6b0",
+  "image_iou_threshold": 0.3,
+  "video_iou_threshold": 0.3,
+  "scoring_unit": "one class-specific visible cue case per image or clip",
+  "test_source_groups": [
+    "PHOTO-AXVENTURA",
+    "PHOTO-COMPOST",
+    "PHOTO-HARDWICK",
+    "PHOTO-HELSINKI-JIP",
+    "PHOTO-JESHOOTS",
+    "PHOTO-KIZAIBEK",
+    "PHOTO-LMB-CMGLEE",
+    "PHOTO-SINTAGMA",
+    "PHOTO-SMARTPHONE-USE",
+    "PHOTO-WRACKACE",
+    "V003-MICROSCOPY"
+  ],
+  "risks": {
+    "R1": {
+      "test_cases": 3,
+      "test_source_groups": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tn": 1,
+      "uncertain": 1,
+      "uncertain_with_review": 1
+    },
+    "R2": {
+      "test_cases": 2,
+      "test_source_groups": 2,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 0,
+      "uncertain": 0,
+      "uncertain_with_review": 0
+    },
+    "R3": {
+      "test_cases": 3,
+      "test_source_groups": 3,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 1,
+      "uncertain": 1,
+      "uncertain_with_review": 1
+    },
+    "R4": {
+      "test_cases": 4,
+      "test_source_groups": 4,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 2,
+      "uncertain": 1,
+      "uncertain_with_review": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "EV01",
+      "risk_id": "R1",
+      "source_group": "V003-MICROSCOPY",
+      "split": "test",
+      "domain": "研究实验台",
+      "expected": "positive",
+      "outcome": "TP",
+      "eligible_candidate_ids": [
+        "E001",
+        "E002"
+      ],
+      "best_overlap": 0.8898,
+      "matched_event_id": "E002",
+      "total_event_count": 2,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV02",
+      "risk_id": "R1",
+      "source_group": "PHOTO-KIZAIBEK",
+      "split": "test",
+      "domain": "研究实验室",
+      "expected": "negative",
+      "outcome": "TN",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": false,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV03",
+      "risk_id": "R1",
+      "source_group": "PHOTO-AXVENTURA",
+      "split": "test",
+      "domain": "研究实验室",
+      "expected": "uncertain",
+      "outcome": "uncertain",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 1,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV04",
+      "risk_id": "R2",
+      "source_group": "PHOTO-SINTAGMA",
+      "split": "test",
+      "domain": "室外烟雾代理场景",
+      "expected": "positive",
+      "outcome": "FN",
+      "eligible_candidate_ids": [
+        "E001"
+      ],
+      "best_overlap": 0.0301,
+      "matched_event_id": null,
+      "total_event_count": 1,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV05",
+      "risk_id": "R2",
+      "source_group": "PHOTO-COMPOST",
+      "split": "test",
+      "domain": "室外蒸汽代理场景",
+      "expected": "negative",
+      "outcome": "FP",
+      "eligible_candidate_ids": [
+        "E001"
+      ],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 1,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV06",
+      "risk_id": "R2",
+      "source_group": "PHOTO-BEARFIRE",
+      "split": "diagnostic",
+      "domain": "室外弥散烟尘诊断",
+      "expected": "uncertain",
+      "outcome": "uncertain",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": false,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV07",
+      "risk_id": "R3",
+      "source_group": "PHOTO-HELSINKI-JIP",
+      "split": "test",
+      "domain": "交通站点通道代理场景",
+      "expected": "positive",
+      "outcome": "FN",
+      "eligible_candidate_ids": [],
+      "best_overlap": 0.0,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": false,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV08",
+      "risk_id": "R3",
+      "source_group": "PHOTO-WRACKACE",
+      "split": "test",
+      "domain": "教学楼通道代理场景",
+      "expected": "negative",
+      "outcome": "TN",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": false,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV09",
+      "risk_id": "R3",
+      "source_group": "PHOTO-LMB-CMGLEE",
+      "split": "test",
+      "domain": "实验室外侧通道",
+      "expected": "uncertain",
+      "outcome": "uncertain",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": true,
+      "omitted_missing_roi": true
+    },
+    {
+      "id": "EV10",
+      "risk_id": "R4",
+      "source_group": "PHOTO-HARDWICK",
+      "split": "test",
+      "domain": "普通室内手机操作代理场景",
+      "expected": "positive",
+      "outcome": "FN",
+      "eligible_candidate_ids": [],
+      "best_overlap": 0.0,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": false,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV11",
+      "risk_id": "R4",
+      "source_group": "PHOTO-JESHOOTS",
+      "split": "test",
+      "domain": "桌面手机代理场景",
+      "expected": "negative",
+      "outcome": "TN",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 0,
+      "review_requested": false,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV12",
+      "risk_id": "R4",
+      "source_group": "PHOTO-SMARTPHONE-USE",
+      "split": "test",
+      "domain": "局部手持代理场景",
+      "expected": "uncertain",
+      "outcome": "uncertain",
+      "eligible_candidate_ids": [
+        "E001"
+      ],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 1,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV13",
+      "risk_id": "R4",
+      "source_group": "V003-MICROSCOPY",
+      "split": "test",
+      "domain": "科研用途对照",
+      "expected": "negative",
+      "outcome": "TN",
+      "eligible_candidate_ids": [],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 5,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    },
+    {
+      "id": "EV14",
+      "risk_id": "R2",
+      "source_group": "PHOTO-PLORPY2",
+      "split": "diagnostic",
+      "domain": "室内沸水蒸汽诊断",
+      "expected": "negative",
+      "outcome": "FP",
+      "eligible_candidate_ids": [
+        "E001"
+      ],
+      "best_overlap": null,
+      "matched_event_id": null,
+      "total_event_count": 2,
+      "review_requested": true,
+      "omitted_missing_roi": false
+    }
+  ],
+  "objects": {
+    "kind": "frozen_object_evaluation",
+    "iou_threshold": 0.5,
+    "image_count": 5,
+    "classes": {
+      "person": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75
+      },
+      "phone": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      }
+    },
+    "images": [
+      {
+        "id": "EV02",
+        "classes": {
+          "person": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "phone": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "matches": [
+          {
+            "prediction_index": 0,
+            "status": "TP",
+            "reference_index": 0,
+            "iou": 0.8775990782346178
+          }
+        ],
+        "unmatched_reference_indices": []
+      },
+      {
+        "id": "EV03",
+        "classes": {
+          "person": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "phone": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "matches": [
+          {
+            "prediction_index": 0,
+            "status": "TP",
+            "reference_index": 0,
+            "iou": 0.8521694081842818
+          }
+        ],
+        "unmatched_reference_indices": []
+      },
+      {
+        "id": "EV10",
+        "classes": {
+          "person": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "phone": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "matches": [
+          {
+            "prediction_index": 0,
+            "status": "TP",
+            "reference_index": 0,
+            "iou": 0.9456447556583839
+          }
+        ],
+        "unmatched_reference_indices": [
+          1
+        ]
+      },
+      {
+        "id": "EV11",
+        "classes": {
+          "person": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "phone": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "matches": [
+          {
+            "prediction_index": 0,
+            "status": "TP",
+            "reference_index": 0,
+            "iou": 0.9799916545441141
+          }
+        ],
+        "unmatched_reference_indices": []
+      },
+      {
+        "id": "EV12",
+        "classes": {
+          "person": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "phone": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "matches": [
+          {
+            "prediction_index": 0,
+            "status": "TP",
+            "reference_index": 0,
+            "iou": 0.9831748209051975
+          },
+          {
+            "prediction_index": 1,
+            "status": "FP"
+          },
+          {
+            "prediction_index": 2,
+            "status": "FP"
+          }
+        ],
+        "unmatched_reference_indices": []
+      }
+    ],
+    "risk_metrics_available": false,
+    "note": "Micro-aggregated object counts; null means not applicable. Not risk accuracy."
+  }
+}

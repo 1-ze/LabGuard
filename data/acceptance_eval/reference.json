@@ -1,0 +1,563 @@
+{
+  "status": "frozen",
+  "frozen_at": "2026-12-07T20:19:26+08:00",
+  "reviewed_by": "Codex 目视标注，基于无框图像与实际视频；冻结前未运行本轮推理；暂无成员独立复核",
+  "annotation_policy": "仅评目标可见线索，使用手画归一化区域；标注不推定实地规范、危险等级或人员违规。uncertain 与诊断集均不入二分类分母。",
+  "development_source_groups": [
+    "PHOTO-BEARFIRE",
+    "PHOTO-PLORPY2",
+    "V001-LAB-DEMO",
+    "V002-CDC-STOCK-LAB",
+    "AB-LAB-COAT-GROUP",
+    "AB-PHONE-PROXY-GROUP",
+    "AB-CORRIDOR-CLASSROOM-COMPLEX",
+    "AB-SMOKE-CAPE-TOWN",
+    "AB-SMOKE-AIRPORT-FIRE",
+    "AB-SMOKE-CARMEL-FIRE"
+  ],
+  "cases": [
+    {
+      "id": "EV01",
+      "file": "media/EV01.mp4",
+      "sha256": "f6e87cda6756b1368184cbae6a98413c6a740c5b2a875fc075eb460cef51c199",
+      "source_group": "V003-MICROSCOPY",
+      "media_type": "video",
+      "risk_id": "R1",
+      "split": "test",
+      "domain": "研究实验台",
+      "expected": "positive",
+      "note": "左侧人员在同一实验台连续操作，粉色短袖衬衣可见。参考事件为左侧人员在片段内约 0–4.5 秒的可见着装，另一个人不用来计数。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.015,
+              0.06
+            ],
+            [
+              0.94,
+              0.06
+            ],
+            [
+              0.94,
+              0.99
+            ],
+            [
+              0.015,
+              0.99
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": [
+        0,
+        4.5
+      ],
+      "source_segment": [
+        68.15,
+        72.7
+      ],
+      "object_reference": null,
+      "modifications": "取原片 68.15–72.7 秒，FFmpeg 等比缩至宽 960 px，转 H.264，去音轨，未裁切画面。"
+    },
+    {
+      "id": "EV02",
+      "file": "media/EV02.jpg",
+      "sha256": "4d7e1257ef7db2867b375794d6e3c50970efd2f622d8ba322a0478ca74152565",
+      "source_group": "PHOTO-KIZAIBEK",
+      "media_type": "image",
+      "risk_id": "R1",
+      "split": "test",
+      "domain": "研究实验室",
+      "expected": "negative",
+      "note": "右侧实验人员穿过膝上方的长白色外衣，袖口和衣摆可见，可核对实验服外观。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.67,
+              0.19
+            ],
+            [
+              0.96,
+              0.19
+            ],
+            [
+              0.96,
+              0.97
+            ],
+            [
+              0.67,
+              0.97
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": [
+        {
+          "label": "person",
+          "bbox": [
+            0.72,
+            0.253,
+            0.89,
+            0.896
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    {
+      "id": "EV03",
+      "file": "media/EV03.jpg",
+      "sha256": "97562fde2328360317a383a3dfa05c123d9ab1633272c41d9586433b2ad674b1",
+      "source_group": "PHOTO-AXVENTURA",
+      "media_type": "image",
+      "risk_id": "R1",
+      "split": "test",
+      "domain": "研究实验室",
+      "expected": "uncertain",
+      "note": "人员上身一部分处在阴影里，并被工作台或设备遮挡。亮处有浅色外衣区域，但衣摆和完整外层边界不可见。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.075,
+              0.16
+            ],
+            [
+              0.57,
+              0.16
+            ],
+            [
+              0.57,
+              0.98
+            ],
+            [
+              0.075,
+              0.98
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": [
+        {
+          "label": "person",
+          "bbox": [
+            0.1,
+            0.233,
+            0.51,
+            0.998
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "file": "media/EV04.png",
+      "sha256": "c0f7f35ebfa8da390fcd4a8e1440470ebaf519b9293d31d72c98091a3bc56b2a",
+      "source_group": "PHOTO-SINTAGMA",
+      "media_type": "image",
+      "risk_id": "R2",
+      "split": "test",
+      "domain": "室外烟雾代理场景",
+      "expected": "positive",
+      "note": "太阳前方是大面积黄褐色烟状区域，来源确认烟雾。参考框取建筑上方明显烟区，保留与云和天空边界的误差。",
+      "rois": [],
+      "reference_box": [
+        0.025,
+        0.25,
+        0.98,
+        0.856
+      ],
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    },
+    {
+      "id": "EV05",
+      "file": "media/EV05.png",
+      "sha256": "69e6bb86903db6752e550c3f833209a2fd6c06bb04d65634290eaf33b473fc62",
+      "source_group": "PHOTO-COMPOST",
+      "media_type": "image",
+      "risk_id": "R2",
+      "split": "test",
+      "domain": "室外蒸汽代理场景",
+      "expected": "negative",
+      "note": "右侧堆肥冒出数道浅色羽流，来源说明为蒸汽，是外观相近的反例。",
+      "rois": [],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    },
+    {
+      "id": "EV06",
+      "file": "media/EV06.jpg",
+      "sha256": "7a30fbff1dec76837390e349c7e9be84177c4682f5c71500c73685b85c016184",
+      "source_group": "PHOTO-BEARFIRE",
+      "media_type": "image",
+      "risk_id": "R2",
+      "split": "diagnostic",
+      "domain": "室外弥散烟尘诊断",
+      "expected": "uncertain",
+      "note": "来源为山火烟尘，照片中整体呈橙黄色，缺少可稳定划框的独立烟体。仅诊断。",
+      "rois": [],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    },
+    {
+      "id": "EV07",
+      "file": "media/EV07.jpg",
+      "sha256": "9f2f97dc78d34eb9015f453d25cf0b5f3b0c712ddca93cc04a0b4d8d22a18818",
+      "source_group": "PHOTO-HELSINKI-JIP",
+      "media_type": "image",
+      "risk_id": "R3",
+      "split": "test",
+      "domain": "交通站点通道代理场景",
+      "expected": "positive",
+      "note": "远端围挡和告示板横跨走廊尽端。一个行人位于前景，参考框只标远端围挡。同一张图不能测量持续时间。",
+      "rois": [
+        {
+          "roi_type": "safety_passage",
+          "polygon": [
+            [
+              0.18,
+              0.99
+            ],
+            [
+              0.44,
+              0.458
+            ],
+            [
+              0.622,
+              0.458
+            ],
+            [
+              0.955,
+              0.99
+            ]
+          ]
+        }
+      ],
+      "reference_box": [
+        0.465,
+        0.474,
+        0.615,
+        0.605
+      ],
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    },
+    {
+      "id": "EV08",
+      "file": "media/EV08.jpg",
+      "sha256": "d3a445e9fb94d6c9a7079a3833135a5722eda30d9e07df533681617e1ca3bab9",
+      "source_group": "PHOTO-WRACKACE",
+      "media_type": "image",
+      "risk_id": "R3",
+      "split": "test",
+      "domain": "教学楼通道代理场景",
+      "expected": "negative",
+      "note": "教学楼带顶连廊有人经过，图中划定的通行面没有固定物体占用。右侧植物和柱子是通道边界。",
+      "rois": [
+        {
+          "roi_type": "safety_passage",
+          "polygon": [
+            [
+              0,
+              0.98
+            ],
+            [
+              0.05,
+              0.81
+            ],
+            [
+              0.13,
+              0.69
+            ],
+            [
+              0.24,
+              0.61
+            ],
+            [
+              0.33,
+              0.52
+            ],
+            [
+              0.5,
+              0.51
+            ],
+            [
+              0.45,
+              0.74
+            ],
+            [
+              0.29,
+              0.99
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    },
+    {
+      "id": "EV09",
+      "file": "media/EV09.png",
+      "sha256": "baf64453fcd6e5d3d1c8bbf9a745c13078523b894f56168721042ed7a60dfcc9",
+      "source_group": "PHOTO-LMB-CMGLEE",
+      "media_type": "image",
+      "risk_id": "R3",
+      "split": "test",
+      "domain": "实验室外侧通道",
+      "expected": "uncertain",
+      "note": "相机向上倾斜，近处有人员，画面只包括走廊墙面和玻璃后的实验室，通道地面不足以标定，仅测试缺少可知边界的情况。",
+      "rois": [],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    },
+    {
+      "id": "EV10",
+      "file": "media/EV10.jpg",
+      "sha256": "6033e280c75313d38792e1e5846d3c2e9caf782a9f9a6b5a8273b47727ca4a92",
+      "source_group": "PHOTO-HARDWICK",
+      "media_type": "image",
+      "risk_id": "R4",
+      "split": "test",
+      "domain": "普通室内手机操作代理场景",
+      "expected": "positive",
+      "note": "左侧人员手持并观察手机。用人物所在范围模拟操作区，照片只检验持用线索，无法提供持续时间和违规依据。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.035,
+              0.04
+            ],
+            [
+              0.6,
+              0.04
+            ],
+            [
+              0.6,
+              0.992
+            ],
+            [
+              0.035,
+              0.992
+            ]
+          ]
+        }
+      ],
+      "reference_box": [
+        0.408,
+        0.75,
+        0.503,
+        0.827
+      ],
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": [
+        {
+          "label": "person",
+          "bbox": [
+            0.065,
+            0.046,
+            0.486,
+            0.997
+          ],
+          "ignore": false
+        },
+        {
+          "label": "phone",
+          "bbox": [
+            0.408,
+            0.75,
+            0.503,
+            0.827
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    {
+      "id": "EV11",
+      "file": "media/EV11.jpg",
+      "sha256": "9706d4d14d3c44e1b9f2cd0bcc6b1ffbcb17a3c693930cd86334b4b3ea86bdaa",
+      "source_group": "PHOTO-JESHOOTS",
+      "media_type": "image",
+      "risk_id": "R4",
+      "split": "test",
+      "domain": "桌面手机代理场景",
+      "expected": "negative",
+      "note": "手机平放桌面，邻近办公物品，没有人员和手持动作。模拟操作区覆盖桌面。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.008,
+              0.16
+            ],
+            [
+              0.99,
+              0.16
+            ],
+            [
+              0.99,
+              0.99
+            ],
+            [
+              0.008,
+              0.99
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": [
+        {
+          "label": "phone",
+          "bbox": [
+            0.023,
+            0.467,
+            0.208,
+            0.847
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    {
+      "id": "EV12",
+      "file": "media/EV12.jpg",
+      "sha256": "d9ff40d8239296b866d28f3e06392395a660df7d85041c2a8b7bdbd27309b873",
+      "source_group": "PHOTO-SMARTPHONE-USE",
+      "media_type": "image",
+      "risk_id": "R4",
+      "split": "test",
+      "domain": "局部手持代理场景",
+      "expected": "uncertain",
+      "note": "图中手机和手清楚可见，人物躯干和场景用途不可见。仅手或前臂不计完整人员，无法确认区域归属与用途。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.025,
+              0.08
+            ],
+            [
+              0.985,
+              0.08
+            ],
+            [
+              0.985,
+              0.98
+            ],
+            [
+              0.025,
+              0.98
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": [
+        {
+          "label": "phone",
+          "bbox": [
+            0.3,
+            0.182,
+            0.756,
+            0.888
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    {
+      "id": "EV13",
+      "file": "media/EV13.mp4",
+      "sha256": "d654866294940a75a471fa93bd5866b66fc6db9244cc37a7ec1db9292575e686",
+      "source_group": "V003-MICROSCOPY",
+      "media_type": "video",
+      "risk_id": "R4",
+      "split": "test",
+      "domain": "科研用途对照",
+      "expected": "negative",
+      "note": "真实的手机显微镜演示。装置、手机及实验操作可见，用途为科研演示。本案例记录候选算法误报风险，产品仍要求人工核对例外。",
+      "rois": [
+        {
+          "roi_type": "operation_area",
+          "polygon": [
+            [
+              0.04,
+              0.04
+            ],
+            [
+              0.96,
+              0.04
+            ],
+            [
+              0.96,
+              0.99
+            ],
+            [
+              0.04,
+              0.99
+            ]
+          ]
+        }
+      ],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": [
+        142,
+        151
+      ],
+      "object_reference": null,
+      "modifications": "取原片 142–151 秒，FFmpeg 等比缩至宽 960 px，转 H.264，去音轨，未裁切画面。"
+    },
+    {
+      "id": "EV14",
+      "file": "media/EV14.jpg",
+      "sha256": "50e7e729f83e2e5f2d8fa21be6bab7d79bc9adbd8274b7b8879acd516a2435a8",
+      "source_group": "PHOTO-PLORPY2",
+      "media_type": "image",
+      "risk_id": "R2",
+      "split": "diagnostic",
+      "domain": "室内沸水蒸汽诊断",
+      "expected": "negative",
+      "note": "透明电热水壶上有白色羽流，源页记录沸水。水蒸气与烟雾混淆探针，仅诊断。",
+      "rois": [],
+      "reference_box": null,
+      "reference_seconds": null,
+      "source_segment": null,
+      "object_reference": null
+    }
+  ]
+}

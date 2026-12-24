@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabGuard · 本地核查工作台</title>
+  <link rel="stylesheet" href="/static/workspace.css">
+  <script src="/static/workspace.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">L</span>LabGuard</a>
+      <nav aria-label="工作台">
+        <a href="#new" data-view="new" aria-current="page">新建分析</a>
+        <a href="#history" data-view="history">历史记录</a>
+        <a href="#examples" data-view="examples">样例</a>
+      </nav>
+      <span class="local">本机工作台</span>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="notice" role="status" aria-live="polite" class="notice" hidden></p>
+    <section id="view-new" aria-labelledby="new-title">
+      <div class="page-heading">
+        <h1 id="new-title">新建分析</h1>
+        <p>上传实验室图片或短视频，标定区域，查看风险线索并完成人工复核。</p>
+      </div>
+      <div class="workspace-grid">
+        <div class="editor">
+          <section class="panel" aria-labelledby="media-title">
+            <h2 id="media-title">选择素材</h2>
+            <form id="upload-form">
+              <label class="file-control" for="media-file">图片或短视频
+                <input type="file" id="media-file" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4" required>
+              </label>
+              <p id="media-limits" class="minor">JPEG / PNG 图片，或不超过 60 秒、100 MB 的 MP4。</p>
+              <button type="submit" id="upload-button" class="secondary">上传并预览</button>
+            </form>
+            <p id="media-status" class="minor" hidden></p>
+          </section>
+          <section class="panel" aria-labelledby="roi-title">
+            <h2 id="roi-title">场景与区域</h2>
+            <label for="scene-select">使用场景</label>
+            <select id="scene-select"><option value="">在本次素材上划区</option></select>
+            <p id="scene-status" class="minor" hidden></p>
+            <div id="region-controls">
+              <label for="roi-type">绘制区域</label>
+              <select id="roi-type">
+                <option value="operation_area">实验操作区</option>
+                <option value="safety_passage">安全通道</option>
+              </select>
+              <div class="button-row">
+                <button id="finish-region" type="button" class="secondary" disabled>闭合区域</button>
+                <button id="undo-point" type="button" class="quiet" disabled>撤销顶点</button>
+                <button id="clear-region" type="button" class="quiet" disabled>清除所选区域</button>
+              </div>
+            </div>
+            <div id="scene-check" hidden>
+              <figure id="scene-reference-wrap" hidden>
+                <img id="scene-reference" alt="固定场景标定参考图">
+                <figcaption>固定场景参考图</figcaption>
+              </figure>
+              <label class="check"><input type="checkbox" id="confirm-scene"> 已对照参考图，确认机位、视角和画面范围一致</label>
+            </div>
+            <p id="regions-status" class="minor">选定素材后可标定区域。</p>
+            <details id="scene-save">
+              <summary>保存或更新固定场景</summary>
+              <p id="scene-save-hint" class="minor">绘制两类区域后，可以保存并在同机位复用。</p>
+              <form id="scene-form">
+                <label for="scene-target">标定目标</label>
+                <select id="scene-target"><option value="">新建固定场景</option></select>
+                <div id="scene-name-wrap">
+                  <label for="scene-name">场景名称</label>
+                  <input id="scene-name" type="text" placeholder="教学实验室一号机位" maxlength="200">
+                </div>
+                <label for="calibrator">标定人</label>
+                <input id="calibrator" type="text" maxlength="100" required>
+                <button type="submit" id="save-scene" class="secondary" disabled>保存标定</button>
+              </form>
+            </details>
+          </section>
+        </div>
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="section-bar">
+            <h2 id="preview-title">区域预览</h2>
+            <div class="legend"><span class="operation">实验操作区</span><span class="passage">安全通道</span></div>
+          </div>
+          <p id="draft-help" class="minor">在图上依次选取至少三个顶点，然后点击“闭合区域”。视频区域以首帧标定。</p>
+          <div id="editor-stage" class="stage">
+            <div id="editor-overlay" class="image-stage" hidden>
+              <img id="editor-image" alt="待标定素材预览">
+              <svg id="drawing" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="区域标定图"></svg>
+            </div>
+            <p id="draft-placeholder" class="stage-empty">选择素材后在此标定区域</p>
+          </div>
+          <details id="coordinate-entry" hidden>
+            <summary>按坐标添加顶点</summary>
+            <form id="point-form" class="point-form">
+              <label>横向 (%)<input id="point-x" type="number" min="0" max="100" step="any" required></label>
+              <label>纵向 (%)<input id="point-y" type="number" min="0" max="100" step="any" required></label>
+              <button type="submit" class="secondary">添加顶点</button>
+            </form>
+          </details>
+          <div class="run-row">
+            <p id="run-hint" class="minor">绘制两类区域可覆盖全部区域相关风险。</p>
+            <button type="button" id="run-button" disabled>开始本地分析</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="view-history" aria-labelledby="history-title" hidden>
+      <div class="page-heading">
+        <h1 id="history-title">历史记录</h1>
+        <p>按任务编号恢复分析时保存的区域、证据和人工意见。</p>
+      </div>
+      <section class="panel">
+        <form id="lookup-form" class="lookup">
+          <label for="lookup-id">任务编号</label>
+          <div class="button-row"><input id="lookup-id" type="text" placeholder="输入任务编号" required maxlength="100"><button type="submit">恢复任务</button></div>
+        </form>
+        <div class="section-bar history-bar"><h2>最近任务</h2><button type="button" id="refresh-history" class="secondary">刷新</button></div>
+        <p id="history-status" class="minor" aria-live="polite"></p>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </section>
+    <section id="view-examples" aria-labelledby="examples-title" hidden>
+      <div class="page-heading">
+        <h1 id="examples-title">样例</h1>
+        <p>查看本地模型的预置分析结果，或恢复原型的历史核查。</p>
+      </div>
+      <div class="example-grid">
+        <article class="panel example">
+          <img src="/static/ab-A007.jpg" alt="历史图片 A007 的画面">
+          <div><h2>A007 图片核查</h2><p><a href="/#task/DEMO-IMAGE-001">打开本地分析任务</a></p><a href="/static/clue-review.html?review_id=625f38cb01bd4d46baff5d3b3ba36a35">恢复人工复核</a></div>
+        </article>
+        <article class="panel example">
+          <img src="/static/sprint-v003-03.jpg" alt="历史视频 V003 第三个采样位置">
+          <div><h2>V003-F03 视频证据</h2><a href="/static/video-review.html?video=V003&amp;frame=V003-F03">查看对应采样帧</a>　<a href="/static/clue-review.html?review_id=b111126733ab4dad931cd6267b231d93">恢复人工复核</a></div>
+        </article>
+      </div>
+      <p class="extra-links"><a href="/#task/DEMO-VIDEO-001">查看 V002 短视频分析任务</a><a href="/static/video-review.html">全部公开视频样例</a><a href="/static/demo-hub.html">历史演示入口</a><a href="/report">项目汇报</a></p>
+    </section>
+    <section id="view-task" aria-labelledby="task-title" hidden>
+      <div class="page-heading task-heading">
+        <div><h1 id="task-title">任务详情</h1><p id="task-meta" class="task-meta"></p></div>
+        <div class="button-row"><button id="refresh-task" type="button" class="secondary">刷新任务</button><button id="retry-task" type="button" hidden>重试分析</button><a class="button secondary" href="#history">返回记录</a></div>
+      </div>
+      <div class="panel task-progress" id="task-progress">
+        <strong id="task-state" role="status" aria-live="polite">正在载入任务…</strong>
+        <progress id="progress-meter" max="1" hidden></progress>
+        <span id="progress-info"></span>
+      </div>
+      <div id="task-data" hidden>
+        <div id="risk-summary" class="risk-grid" aria-label="按风险筛选证据"></div>
+        <section class="panel ai-panel" aria-labelledby="ai-title">
+          <div class="section-bar">
+            <h2 id="ai-title">DeepSeek 复核建议</h2>
+            <button id="request-ai-review" type="button" class="secondary" disabled>获取复核建议</button>
+          </div>
+          <p class="minor">点击后仅向 DeepSeek 发送风险线索和参考条款文本。建议供人工复核使用。</p>
+          <p id="ai-status" role="status" aria-live="polite"></p>
+          <div id="ai-result" hidden>
+            <p id="ai-meta" class="minor"></p>
+            <p id="ai-summary" class="ai-summary"></p>
+            <div id="ai-evidence-group" class="ai-group" hidden>
+              <h3>关联证据</h3>
+              <div id="ai-evidence" class="button-row"></div>
+            </div>
+            <div id="ai-reference-group" class="ai-group" hidden>
+              <h3>参考条款</h3>
+              <div id="ai-references"></div>
+            </div>
+            <div class="ai-grid">
+              <div id="ai-uncertainty-group" class="ai-group" hidden>
+                <h3>不确定项</h3>
+                <ul id="ai-uncertainties"></ul>
+              </div>
+              <div id="ai-check-group" class="ai-group" hidden>
+                <h3>建议核查项</h3>
+                <ul id="ai-checks"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="workspace-grid results-grid">
+          <section class="panel preview-panel" aria-labelledby="evidence-title">
+            <div class="section-bar">
+              <h2 id="evidence-title" tabindex="-1">证据查看</h2>
+              <label class="check inline"><input type="checkbox" id="show-overlays" checked> 显示区域与目标框</label>
+            </div>
+            <div class="stage" id="evidence-stage">
+              <div class="image-stage" id="evidence-picture" hidden>
+                <img id="evidence-image" alt="当前证据画面">
+                <svg id="evidence-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <p class="stage-empty" id="evidence-empty">尚无可回看的证据。</p>
+            </div>
+            <div class="legend evidence-legend"><span class="operation">实验操作区</span><span class="passage">安全通道</span><span class="person">人员</span><span class="phone">手机</span><span class="obstacle">障碍物候选</span><span class="candidate">风险候选</span></div>
+            <div id="frame-controls" hidden>
+              <label for="frame-select">选择采样时间</label>
+              <div class="button-row"><button type="button" class="secondary" id="frame-prev" aria-label="上一帧">上一帧</button><select id="frame-select"></select><button type="button" class="secondary" id="frame-next" aria-label="下一帧">下一帧</button></div>
+              <label class="sr-only" for="frame-slider">采样帧时间轴</label>
+              <input id="frame-slider" class="timeline" type="range" min="0" max="0" step="1" value="0">
+            </div>
+            <p id="frame-info" class="minor"></p>
+            <div id="frame-observations" class="observations"></div>
+          </section>
+          <section class="panel events-panel" aria-labelledby="clues-title">
+            <div class="section-bar"><h2 id="clues-title">风险线索</h2><button type="button" id="all-risks" class="quiet" hidden>查看全部</button></div>
+            <p id="events-info" class="minor">候选结论需结合原图、区域和现场规则复核。</p>
+            <div id="event-list" class="event-list" role="region" aria-label="本任务候选线索" tabindex="0"></div>
+            <button id="jump-to-review" type="button" class="quiet">填写与保存任务复核 ↓</button>
+          </section>
+        </div>
+        <details id="rules-panel" class="panel" hidden><summary>模型与时序规则</summary><dl id="rule-list"></dl></details>
+        <section class="panel review-panel" aria-labelledby="review-title">
+          <h2 id="review-title">人工复核</h2>
+          <form id="review-form">
+            <label for="reviewer">复核人</label>
+            <input id="reviewer" maxlength="100" type="text" autocomplete="off" required>
+            <label for="review-notes">任务意见</label>
+            <textarea id="review-notes" maxlength="4000" rows="3" placeholder="记录复核结果、现场规则依据或待补材料"></textarea>
+            <label for="source-note">素材来源与许可（选填）</label>
+            <textarea id="source-note" maxlength="1500" rows="2" placeholder="填写作者、来源地址及许可，随报告保存"></textarea>
+            <div class="button-row"><button type="submit" id="save-review">保存复核</button><span id="review-status" class="minor" aria-live="polite"></span></div>
+          </form>
+        </section>
+        <section class="panel exports" aria-labelledby="export-title">
+          <div><h2 id="export-title">导出报告</h2><p class="minor">报告使用服务器上已保存的复核版本。</p></div>
+          <div class="button-row">
+            <a class="button secondary" id="view-report" target="_blank" rel="noopener">打开报告</a>
+            <a class="button secondary" id="export-html" download>下载 HTML</a>
+            <a class="button secondary" id="export-pdf" download>下载 PDF</a>
+            <a class="button secondary" id="export-json" download>下载 JSON</a>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="footer"><span>LabGuard · 本地实验室风险线索核查</span><a href="/static/calibration.html">旧版图片标定</a></footer>
+  </main>
+</body>
+</html>
+
+
+

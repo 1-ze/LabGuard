@@ -1,0 +1,45 @@
+{
+  "id": "LG009",
+  "risk_id": "R4",
+  "prediction": 1,
+  "reason": "画面中可见一只手正持握手机，手机位于手部上方。",
+  "seconds": 3.609,
+  "usage": {
+    "prompt_tokens": 796,
+    "completion_tokens": 53,
+    "total_tokens": 849
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R4",
+      "state": "candidate",
+      "bbox": [
+        0.0,
+        0.1,
+        1.0,
+        0.65
+      ],
+      "object_ids": [],
+      "reason": "画面中可见一只手正持握手机，手机位于手部上方。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "2fb24badcd8e43f0db792bb6742feb97663b89ebc4231fa34db44e02080495c9"
+}

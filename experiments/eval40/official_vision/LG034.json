@@ -1,0 +1,45 @@
+{
+  "id": "LG034",
+  "risk_id": "R3",
+  "prediction": 1,
+  "reason": "银色轿车停在人行道与车道交界处，车身侵入通行区域，构成实体障碍。",
+  "seconds": 3.515,
+  "usage": {
+    "prompt_tokens": 793,
+    "completion_tokens": 57,
+    "total_tokens": 850
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "candidate",
+      "bbox": [
+        0.25,
+        0.47,
+        0.49,
+        0.68
+      ],
+      "object_ids": [],
+      "reason": "银色轿车停在人行道与车道交界处，车身侵入通行区域，构成实体障碍。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "d7fb5c55cb9136bc95bee5d19bc1cdd5cd3b25a41eaab833a47a0dea0efbea30"
+}

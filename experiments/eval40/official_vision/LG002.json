@@ -1,0 +1,45 @@
+{
+  "id": "LG002",
+  "risk_id": "R2",
+  "prediction": 0,
+  "reason": "画面为柜内玻璃器皿，未见烟雾、燃烧或排烟线索。",
+  "seconds": 8.922,
+  "usage": {
+    "prompt_tokens": 861,
+    "completion_tokens": 40,
+    "total_tokens": 901
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面为柜内玻璃器皿，未见烟雾、燃烧或排烟线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "2591047f87689edc5bbbc1a77eaa9c512f6b4e3f1e833586e83f7d1e47dcb74e"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "LG017",
+  "risk_id": "R1",
+  "prediction": 0,
+  "reason": "画面中可见上身的两人均穿浅色实验服外观，未见普通衣物上身线索。",
+  "seconds": 3.265,
+  "usage": {
+    "prompt_tokens": 707,
+    "completion_tokens": 43,
+    "total_tokens": 750
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R1",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面中可见上身的两人均穿浅色实验服外观，未见普通衣物上身线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "5e0b9fdafdc58c1dfd8128e1a6c4afd69b32aa4a6e274c80af6f3479e4df5e18"
+}

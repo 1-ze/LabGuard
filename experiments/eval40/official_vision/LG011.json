@@ -1,0 +1,45 @@
+{
+  "id": "LG011",
+  "risk_id": "R2",
+  "prediction": 1,
+  "reason": "画面左侧至中部可见浓黑烟雾，底部有明火燃烧，烟雾向上扩散。",
+  "seconds": 3.938,
+  "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 57,
+    "total_tokens": 790
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "candidate",
+      "bbox": [
+        0.0,
+        0.0,
+        0.55,
+        0.95
+      ],
+      "object_ids": [],
+      "reason": "画面左侧至中部可见浓黑烟雾，底部有明火燃烧，烟雾向上扩散。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "131cba3c1501f719dd1a331d76b39b4051ce978275f22b79d8cd80368ec1fad2"
+}

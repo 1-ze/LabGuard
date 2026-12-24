@@ -1,0 +1,45 @@
+{
+  "id": "LG005",
+  "risk_id": "R4",
+  "prediction": 0,
+  "reason": "画面中手机静置于桌面，未见手部持握手机的可见证据。",
+  "seconds": 4.282,
+  "usage": {
+    "prompt_tokens": 724,
+    "completion_tokens": 39,
+    "total_tokens": 763
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R4",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面中手机静置于桌面，未见手部持握手机的可见证据。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "40906670945a4ead499d7fb99431931f7f3be188d2f00c79f3f7572fc268c921"
+}

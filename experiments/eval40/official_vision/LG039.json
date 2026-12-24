@@ -1,0 +1,45 @@
+{
+  "id": "LG039",
+  "risk_id": "R4",
+  "prediction": 0,
+  "reason": "手机静置于木质表面，画面中无手部持握手机的可见证据。",
+  "seconds": 3.656,
+  "usage": {
+    "prompt_tokens": 772,
+    "completion_tokens": 40,
+    "total_tokens": 812
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R4",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "手机静置于木质表面，画面中无手部持握手机的可见证据。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "decf3eb6982c346a0915c9d57ec667fc10b1da603535c96cddf75dcc9d84d044"
+}

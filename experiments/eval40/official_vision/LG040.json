@@ -1,0 +1,25 @@
+{
+  "id": "LG040",
+  "risk_id": "R4",
+  "prediction": 0,
+  "reason": "未见该类可见风险线索。",
+  "seconds": 3.843,
+  "usage": {
+    "prompt_tokens": 820,
+    "completion_tokens": 6,
+    "total_tokens": 826
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [],
+  "image_sha256": "bd2a5d1db5118f75f76852671732376e1ae45cb263aa2487e5ea6a3e092bebf1"
+}

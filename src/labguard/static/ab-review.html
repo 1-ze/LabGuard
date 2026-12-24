@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="LabGuard A/B交付物初审、辅助素材与独立人工复核草稿。非模型分析结果。">
+  <title>LabGuard · A/B材料审查与下一步</title>
+  <link rel="stylesheet" href="ab-review.css">
+  <script src="ab-review-data.js" defer></script><script src="ab-review-core.js" defer></script><script src="ab-review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header><a class="brand" href="report.html#progress" data-report-link>LabGuard <span>实验室安全预警</span></a><span>2026.10.21 · 交付物初审</span></header>
+<main id="main">
+  <div class="intro"><p class="eyebrow">从收集材料，推进到可追溯复核</p><h1>A、B 的材料，哪些能用？</h1><p class="lead">先核查来源、画面与适用条件，再进入标注和模型实验。<br>本页展示真实收到的材料与初审结果，不展示模型判断。</p></div>
+  <div id="counts" class="counts" aria-label="本批次初审数量"></div>
+  <p class="notice">当前正式训练／验证／测试入库：<strong>0 张</strong>。学校已确定为山东大学，具体实验室待定。全部图片均非目标场地实拍。5 条摘录只作已核对参考，适用细则与现行版本仍待教师确认。</p>
+  <nav aria-label="审查内容"><button data-tab="findings" aria-selected="true">审查结论</button><button data-tab="materials" aria-selected="false">辅助图片与独立复核</button><button data-tab="rules" aria-selected="false">条款原文核验</button></nav>
+  <section id="findings" class="panel">
+    <h2>这一轮已经推进了什么</h2>
+    <div class="findings-grid"><article><h3>材料验收</h3><p>19 张原图全部通过解码；来源表逐项对照 Commons 许可元数据。整理 15 张辅助副本，4 张暂缓使用。原件与压缩包未改动。</p></article><article><h3>条款核对</h3><p>从官网取回两份 PDF，5 条连续摘录逐项定位到页码。纠正拼接引用与“现行”断言；手机项保留为缺口，不当条款入库。</p></article><article><h3>接入准备</h3><p>提供可导入原网站的待审核 CSV，以及给 B 的首批 10 图独立复核包。本页可分别记录 A/B/C 的人工意见并导出。</p></article></div>
+    <h2>发现的问题与处理</h2>
+    <div class="table-wrap"><table><thead><tr><th>问题</th><th>本轮处理</th><th>仍需解决</th></tr></thead><tbody>
+      <tr><td>A005、A014 原图超限</td><td>保留原图，另做等比缩小、去元数据的 JPEG 副本</td><td>后续采集统一尺寸；标注坐标须与对应图像版本匹配</td></tr>
+      <tr><td>人工红框存在漏框、错位</td><td>5 张标记图不作为训练标注，也不接入模型结果</td><td>A 按可见目标重新标注并导出机器可读坐标</td></tr>
+      <tr><td>同源不能按文件数计算</td><td>A001—A003 保持同组；调查影像保守合并为待核同源组</td><td>划分前核对场景、人员与原始来源</td></tr>
+      <tr><td>4 张素材暂缓</td><td>3 张调查影像不用于本轮课堂展示；1 张含疑似学龄学生，人物授权待确认</td><td>用合规自采的目标实验室素材补充</td></tr>
+      <tr><td>B002 拼接原文；B004 断言现行</td><td>改为连续原文，保留原提交内容供对照；现行性标待确认</td><td>山东大学已确定；具体实验室和适用细则待确认</td></tr>
+      <tr><td>手机依据与教育部 PDF 未核实</td><td>不生成手机禁令；下载失败单独记录</td><td>补目标实验室细则或明确其适用条件</td></tr>
+    </tbody></table></div>
+    <h2>接下来按什么顺序做</h2>
+    <ol class="next"><li><strong>C 与教师确认</strong>山东大学的具体实验室、制度版本及合规采集范围。</li><li><strong>B 独立看首批 10 图</strong>只写可见线索和不确定点，不照抄 A 的框，不认定持续行为。</li><li><strong>A 修订标注</strong>先统一 person / phone 等边界与 unknown 规则，再扩充场景内数据。</li><li><strong>A、B、C 共同审核 20 样本</strong>本轮 10 图仅是辅助练习的一部分，不算已经完成共同标注。</li><li><strong>通过数据门槛后接模型</strong>按来源组划分、运行基线与误差分析，再展示真实推理结果。</li></ol>
+    <div class="downloads"><button id="download-materials">下载 A 待审核 CSV</button><button id="download-rules">下载 B 核对摘录 CSV</button><a href="report.html#handoff" data-report-link>返回原资料接收页 ↗</a></div>
+    <p class="muted">下载后由 C 在原资料接收页导入，状态仍为待审核。未自动写入业务数据库，未改变原启动入口。</p>
+  </section>
+  <section id="materials" class="panel" hidden>
+    <div class="section-title"><div><h2>辅助图片，不冒充目标场景效果</h2><p>已显示初审观察供 C 汇报。做独立复核时请只看图片，避免照抄下方初审文字。</p></div><label>查看范围 <select id="filter"><option value="ten">给 B 的首批 10 图</option><option value="aux">全部 15 张辅助图</option><option value="held">4 张暂缓（仅文字）</option></select></label></div>
+    <div class="review-layout"><aside><div id="material-list" class="material-list"></div></aside><article id="material-detail"></article></div>
+    <section class="draft"><h2>独立人工复核草稿</h2><p>角色仅用于分开记录，不是身份验证。草稿仅保存在当前浏览器，不是模型结果或三人共识。换电脑请导出文件。正式 ROI 与任务保存仍在原工作台。</p>
+      <form id="review-form"><div class="form-top"><label>复核角色 <select id="reviewer"><option>A</option><option selected>B</option><option>C</option></select></label><strong id="editing-id"></strong></div>
+      <div class="form-grid"><label>可见内容<textarea id="observation" maxlength="2000" placeholder="只写画面里确实能看到的内容"></textarea></label><label>不确定点<textarea id="uncertainty" maxlength="2000" placeholder="遮挡、场景、用途、持续时间等"></textarea></label>
+      <label>实验服属性<select id="coat"><option value="">未填写</option><option value="worn">worn / 可见穿着线索</option><option value="not_worn">not_worn / 可见未穿线索</option><option value="unknown">unknown / 无法判断</option><option value="not_applicable">不适用</option></select></label>
+      <label>手机状态<select id="phone"><option value="">未填写</option><option value="held">held / 手持</option><option value="resting">resting / 静置</option><option value="unclear">unclear / 无法判断</option><option value="not_applicable">不适用</option></select></label>
+      <label>烟雾线索<select id="smoke"><option value="">未填写</option><option value="suspected_smoke">疑似烟状区域</option><option value="vapour_candidate">水汽混淆候选</option><option value="unclear">无法判断</option><option value="not_applicable">不适用</option></select></label></div>
+      <p class="muted">没有目标场地 ROI 和时间证据，不在此认定 R1/R3/R4，不填写模型置信度或严重程度。</p>
+      </form><p id="draft-status" role="status"></p><div class="downloads"><button id="export-draft">导出全部人工草稿 JSON</button><label class="file-label">导入草稿 JSON<input type="file" id="import-draft" accept="application/json,.json"></label></div>
+    </section>
+  </section>
+  <section id="rules" class="panel" hidden><h2>来源核对通过，适用性仍需确认</h2><p>对照提交内容、连续原文、PDF 页码和文件校验值。规范文本不等于看图结论，不从着装或娱乐规定推导一律禁用手机。</p><div id="rule-list"></div></section>
+  <footer>LabGuard · 本机课程项目材料初审。来源对照与 Codex 初审意见不替代教师确认、三人共同标注或模型评测。</footer>
+</main>
+</body></html>

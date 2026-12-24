@@ -1,0 +1,45 @@
+{
+  "id": "LG032",
+  "risk_id": "R3",
+  "prediction": 0,
+  "reason": "指定通行区域内为连续路面，仅见远处正常行人，无堆放物、车辆、围挡或倒木侵入。",
+  "seconds": 3.484,
+  "usage": {
+    "prompt_tokens": 749,
+    "completion_tokens": 49,
+    "total_tokens": 798
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "clear",
+      "bbox": [
+        0.16,
+        0.55,
+        0.83,
+        0.99
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内为连续路面，仅见远处正常行人，无堆放物、车辆、围挡或倒木侵入。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "fb23b3009c239f6f149a5531cae3d6ab443e4db2ebbbee78d53697f22a98238d"
+}

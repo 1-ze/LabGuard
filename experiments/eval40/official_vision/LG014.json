@@ -1,0 +1,45 @@
+{
+  "id": "LG014",
+  "risk_id": "R3",
+  "prediction": 1,
+  "reason": "指定通行区域内可见多袋白色堆放物，部分侵入路径。",
+  "seconds": 7.516,
+  "usage": {
+    "prompt_tokens": 817,
+    "completion_tokens": 52,
+    "total_tokens": 869
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "candidate",
+      "bbox": [
+        0.15,
+        0.35,
+        0.53,
+        0.45
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内可见多袋白色堆放物，部分侵入路径。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "b18940c0984d40c6863999046dcc1a12d076e35489b4bb50d6f208224819192d"
+}

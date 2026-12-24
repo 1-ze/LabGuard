@@ -1,0 +1,45 @@
+{
+  "id": "LG019",
+  "risk_id": "R4",
+  "prediction": 0,
+  "reason": "画面中人员均未见手持手机，实验台及周围也未见手持手机线索。",
+  "seconds": 3.766,
+  "usage": {
+    "prompt_tokens": 872,
+    "completion_tokens": 41,
+    "total_tokens": 913
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R4",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面中人员均未见手持手机，实验台及周围也未见手持手机线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "d55d24a79d1caafa6a44155e7e820c2063c5f5c139683a76e398d30917b9d452"
+}

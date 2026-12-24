@@ -1,0 +1,45 @@
+{
+  "id": "LG027",
+  "risk_id": "R3",
+  "prediction": 0,
+  "reason": "指定通行区域内为连续空置走廊，未见堆放物、车辆、围挡或倒木侵入路径。",
+  "seconds": 4.672,
+  "usage": {
+    "prompt_tokens": 817,
+    "completion_tokens": 46,
+    "total_tokens": 863
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "clear",
+      "bbox": [
+        0.14,
+        0.42,
+        0.82,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内为连续空置走廊，未见堆放物、车辆、围挡或倒木侵入路径。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "fc3faf8370900183c49b6cb345cd7363c79ced66f9d6ad816df8eeed88a1b54a"
+}

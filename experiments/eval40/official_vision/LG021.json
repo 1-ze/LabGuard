@@ -1,0 +1,45 @@
+{
+  "id": "LG021",
+  "risk_id": "R2",
+  "prediction": 0,
+  "reason": "画面中白色团状物为地热蒸汽，非燃烧烟雾；远处亦为蒸汽或水雾，未见烟雾线索。",
+  "seconds": 3.578,
+  "usage": {
+    "prompt_tokens": 685,
+    "completion_tokens": 50,
+    "total_tokens": 735
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面中白色团状物为地热蒸汽，非燃烧烟雾；远处亦为蒸汽或水雾，未见烟雾线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "017db37d67138c23587ce112260291ec41a1e0615efdc1b3ad59cacbc761e662"
+}

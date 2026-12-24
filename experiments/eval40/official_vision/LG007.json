@@ -1,0 +1,45 @@
+{
+  "id": "LG007",
+  "risk_id": "R2",
+  "prediction": 0,
+  "reason": "烟囱排出白色羽流，形态为烟囱排烟/蒸汽，未见燃烧烟雾线索",
+  "seconds": 3.625,
+  "usage": {
+    "prompt_tokens": 481,
+    "completion_tokens": 44,
+    "total_tokens": 525
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "烟囱排出白色羽流，形态为烟囱排烟/蒸汽，未见燃烧烟雾线索",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "b10c2c7d64fe18265d35ea31f3b9df53a28e9cc70e9d0afb683345d23b00c733"
+}

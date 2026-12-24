@@ -1,0 +1,45 @@
+{
+  "id": "LG037",
+  "risk_id": "R3",
+  "prediction": 0,
+  "reason": "指定通行区域内为连续林间小路，未见堆放物、车辆、围挡或倒木侵入；两侧物品位于路径外。",
+  "seconds": 3.984,
+  "usage": {
+    "prompt_tokens": 673,
+    "completion_tokens": 51,
+    "total_tokens": 724
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R3",
+      "state": "clear",
+      "bbox": [
+        0.38,
+        0.38,
+        0.62,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "指定通行区域内为连续林间小路，未见堆放物、车辆、围挡或倒木侵入；两侧物品位于路径外。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "98d311bbcdc6c3b1606203729ebcbfa8eeae28398f547f381ceff537db2479b9"
+}

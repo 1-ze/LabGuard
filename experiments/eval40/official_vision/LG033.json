@@ -1,0 +1,45 @@
+{
+  "id": "LG033",
+  "risk_id": "R2",
+  "prediction": 0,
+  "reason": "画面为地热温泉水面升起的白色蒸汽，逆光下呈雾状，无燃烧烟雾线索。",
+  "seconds": 3.141,
+  "usage": {
+    "prompt_tokens": 709,
+    "completion_tokens": 46,
+    "total_tokens": 755
+  },
+  "model": "deepseek-flash",
+  "provider": "official",
+  "mode": "vision",
+  "fallback_used": true,
+  "attempted_providers": [
+    "sdu",
+    "official"
+  ],
+  "fallback_errors": {
+    "sdu": "upstream_unreachable"
+  },
+  "observations": [
+    {
+      "risk_id": "R2",
+      "state": "clear",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "object_ids": [],
+      "reason": "画面为地热温泉水面升起的白色蒸汽，逆光下呈雾状，无燃烧烟雾线索。",
+      "metrics": {
+        "source": "deepseek_vision",
+        "provider": "official",
+        "model": "deepseek-flash",
+        "relation": "deepseek_multimodal_cue",
+        "rule_applicability": "requires_human_review"
+      }
+    }
+  ],
+  "image_sha256": "c9c3aed0ade7999193457b81136daf29ae7be8ed11f68b8786889c1548abb66c"
+}

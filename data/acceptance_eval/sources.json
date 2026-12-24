@@ -1,0 +1,93 @@
+{
+  "V003-MICROSCOPY": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Smartphone_Becomes_Microscope.webm",
+    "author": "Accelerating Science Award Program",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "asset_lineage": "接手包 V003.webm 原片。SHA-256 541d69c4bf1b452dac9cb5769b50eded3b646c332ba729ec62b6c38924500b13。"
+  },
+  "PHOTO-KIZAIBEK": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_laboratory.jpg",
+    "author": "Murat Kizaibek",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset_lineage": "接手包 T016，来源站 1920×1280 衍生图缩至 1600×1067，未裁剪。"
+  },
+  "PHOTO-AXVENTURA": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Researcher_at_work_in_her_laboratory.jpg",
+    "author": "axventura",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "asset_lineage": "接手包 T020，来源站 1920×1272 衍生图缩至 1600×1060，未裁剪。"
+  },
+  "PHOTO-SINTAGMA": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Smoke_Above_Sintagma.jpg",
+    "author": "Юкатан",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "asset_lineage": "接手包 P005，来源站 1280px 衍生图校正方向、转 PNG 并去除元数据，未裁剪。"
+  },
+  "PHOTO-COMPOST": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Steam_from_compost_heaps.jpg",
+    "author": "Albarubescens",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset_lineage": "接手包 P006，原图校正方向、转 PNG 并去除元数据，未裁剪。"
+  },
+  "PHOTO-BEARFIRE": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Smoke_from_Bear_Fire_in_Oroville.jpg",
+    "author": "Government of California",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "asset_lineage": "接手包 ab-A018，方向校正、缩小、JPEG 重新编码，未裁剪。开发阶段已目视浏览。"
+  },
+  "PHOTO-HELSINKI-JIP": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Corridor_at_Helsinki_Central_railway_station_blocked_by_construction_in_March_2025.jpg",
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset_lineage": "接手包 a代行/A004，等比缩至宽 1200px，转 JPEG，未裁剪。"
+  },
+  "PHOTO-WRACKACE": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Corridor_of_Laboratory_School.jpg",
+    "author": "WrackAce",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset_lineage": "接手包 A提交物原首批素材 A012，Commons 1280px 衍生图，未裁剪。"
+  },
+  "PHOTO-LMB-CMGLEE": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_LMB_lab.jpg",
+    "author": "Cmglee",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "asset_lineage": "接手包 P001，原图校正方向、转 PNG 并去除元数据，未裁剪。"
+  },
+  "PHOTO-HARDWICK": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Woman_texting_on_a_smartphone.jpg",
+    "author": "Kristin Hardwick",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "asset_lineage": "接手包 T010，来源站 1920×1280 衍生图缩至 1600×1067，未裁剪。"
+  },
+  "PHOTO-JESHOOTS": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:White_work_table_with_notes,_smartphone_and_laptop_(Unsplash).jpg",
+    "author": "JESHOOTS.COM jeshoots",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "asset_lineage": "接手包 T005，来源站 1920×1280 衍生图缩至 1600×1067，未裁剪。"
+  },
+  "PHOTO-SMARTPHONE-USE": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg",
+    "author": "Océanos y dados（源页另署 bohed, Pixabay）",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "asset_lineage": "接手包 T009，1280×853，无裁剪。与 P003 同源，均排除在本轮风险开发集之外。"
+  },
+  "PHOTO-PLORPY2": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Boilingkettle.jpg",
+    "author": "Plorpy2",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset_lineage": "接手包 ab-A019，方向校正、缩小、JPEG 重新编码，未裁剪。开发阶段已目视浏览。"
+  }
+}
